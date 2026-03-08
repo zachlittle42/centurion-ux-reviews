@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CenturionAI Consulting — UX Review March 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #080d19;
+    --surface: #0f1629;
+    --surface-2: #151d33;
+    --border: #1e2a45;
+    --accent: #6366f1;
+    --accent-glow: rgba(99, 102, 241, 0.12);
+    --accent-2: #3b82f6;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --text: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+  }
+
+  html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, sans-serif; }
+
+  .deck { height: 100vh; overflow: hidden; position: relative; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 60px 80px;
+    opacity: 0; transform: translateX(40px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+  .slide.active { opacity: 1; transform: translateX(0); pointer-events: all; }
+  .slide.exit { opacity: 0; transform: translateX(-40px); }
+
+  .slide--title {
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 40%, rgba(99,102,241,0.08) 0%, transparent 70%);
+  }
+  .slide--title .overline {
+    font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+  }
+  .slide--title h1 {
+    font-family: 'Playfair Display', serif; font-size: 68px; font-weight: 900;
+    line-height: 1.05; margin-bottom: 24px;
+    background: linear-gradient(135deg, #fff 30%, #6366f1 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .slide--title .subtitle {
+    font-size: 20px; color: var(--text-secondary); max-width: 620px; line-height: 1.6;
+  }
+
+  .slide--section {
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 50%, rgba(99,102,241,0.06) 0%, transparent 60%);
+  }
+  .slide--section .section-number {
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    background: var(--accent-glow); border: 1px solid rgba(99,102,241,0.3);
+    padding: 6px 16px; border-radius: 20px; display: inline-block; margin-bottom: 20px;
+  }
+  .slide--section h2 {
+    font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 800;
+    margin-bottom: 16px; line-height: 1.1;
+  }
+  .slide--section .section-sub { font-size: 18px; color: var(--text-secondary); max-width: 550px; }
+
+  .slide--image { padding: 40px 60px; }
+  .slide--image .slide-header {
+    width: 100%; display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px;
+  }
+  .slide--image .slide-header h3 { font-size: 28px; font-weight: 700; }
+  .slide--image .slide-header .tag {
+    font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-glow); border: 1px solid rgba(99,102,241,0.25);
+    padding: 4px 12px; border-radius: 12px;
+  }
+  .slide--image .slide-header .tag.red {
+    color: var(--red); background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.25);
+  }
+  .slide--image .image-container {
+    flex: 1; width: 100%; display: flex; justify-content: center; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden;
+  }
+  .slide--image .image-container img { max-height: 70vh; max-width: 100%; object-fit: contain; }
+  .slide--image .caption { margin-top: 16px; font-size: 14px; color: var(--text-muted); text-align: center; }
+
+  .slide--dual { padding: 40px 60px; }
+  .slide--dual .slide-header { width: 100%; margin-bottom: 24px; }
+  .slide--dual .slide-header h3 { font-size: 28px; font-weight: 700; }
+  .slide--dual .dual-grid { flex: 1; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .slide--dual .image-frame {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .slide--dual .image-frame .frame-label {
+    padding: 12px 20px; font-size: 13px; font-weight: 600; color: var(--text-secondary);
+    border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px;
+  }
+  .slide--dual .image-frame .frame-label .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+  }
+  .slide--dual .image-frame .frame-label .dot.warn { background: var(--amber); }
+  .slide--dual .image-frame img { width: 100%; height: auto; object-fit: contain; }
+
+  .slide--text { padding: 60px 100px; }
+  .slide--text .text-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; width: 100%; max-width: 1200px;
+  }
+  .slide--text .text-left h3 {
+    font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 800;
+    margin-bottom: 16px; line-height: 1.15;
+  }
+  .slide--text .text-left p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; }
+  .slide--text .text-right { display: flex; flex-direction: column; gap: 16px; }
+  .metric-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 24px; display: flex; align-items: center; gap: 16px;
+  }
+  .metric-icon {
+    width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center;
+    justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .metric-icon.green { background: rgba(34,197,94,0.12); color: var(--green); }
+  .metric-icon.amber { background: rgba(245,158,11,0.12); color: var(--amber); }
+  .metric-icon.red { background: rgba(239,68,68,0.12); color: var(--red); }
+  .metric-icon.blue { background: var(--accent-glow); color: var(--accent); }
+  .metric-text { display: flex; flex-direction: column; }
+  .metric-text .label { font-size: 13px; color: var(--text-muted); margin-bottom: 2px; }
+  .metric-text .value { font-size: 16px; font-weight: 600; }
+
+  .slide--list { padding: 60px 100px; }
+  .slide--list h3 {
+    font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 800;
+    margin-bottom: 40px; line-height: 1.15;
+  }
+  .slide--list .list-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 1100px;
+  }
+  .list-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 24px 28px; display: flex; gap: 16px; align-items: flex-start;
+  }
+  .list-item .num {
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    background: var(--accent-glow); border: 1px solid rgba(99,102,241,0.25);
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .list-item .num.critical {
+    color: var(--red); background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.25);
+  }
+  .list-item .item-text .item-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .list-item .item-text .item-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+  .slide--score { text-align: center; }
+  .slide--score .score-ring {
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 4px solid var(--border); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 32px;
+    background: conic-gradient(var(--accent) 0deg 288deg, var(--border) 288deg 360deg);
+  }
+  .slide--score .score-ring .score-inner {
+    width: 172px; height: 172px; border-radius: 50%; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .slide--score .score-ring .score-num {
+    font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 900;
+    background: linear-gradient(135deg, #fff, #6366f1);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .slide--score .score-ring .score-of { font-size: 16px; color: var(--text-muted); }
+  .slide--score h3 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+  .slide--score p { font-size: 16px; color: var(--text-secondary); max-width: 500px; }
+
+  .slide--pricing { padding: 60px 80px; }
+  .slide--pricing h3 {
+    font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 800;
+    margin-bottom: 12px; text-align: center;
+  }
+  .slide--pricing .pricing-sub {
+    font-size: 16px; color: var(--text-secondary); text-align: center; margin-bottom: 40px;
+  }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; width: 100%;
+  }
+  .pricing-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px 24px; display: flex; flex-direction: column; position: relative;
+  }
+  .pricing-card.featured { border-color: var(--accent); }
+  .pricing-card .card-badge {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .pricing-card .card-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .pricing-card .card-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.5; }
+  .pricing-card .card-price {
+    font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900;
+    margin-bottom: 4px; color: var(--accent);
+  }
+  .pricing-card .card-note { font-size: 12px; color: var(--text-muted); }
+  .pricing-card .card-features {
+    margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
+    list-style: none; display: flex; flex-direction: column; gap: 8px;
+  }
+  .pricing-card .card-features li {
+    font-size: 13px; color: var(--text-secondary); display: flex; gap: 8px; align-items: flex-start;
+  }
+  .pricing-card .card-features li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    margin-top: 6px; flex-shrink: 0;
+  }
+
+  .nav {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 12px; z-index: 100;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 40px;
+    padding: 8px 16px;
+  }
+  .nav button {
+    background: none; border: 1px solid var(--border); color: var(--text);
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, border-color 0.2s; font-size: 16px;
+  }
+  .nav button:hover { background: var(--surface-2); border-color: var(--accent); }
+  .nav .dots { display: flex; gap: 6px; }
+  .nav .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--border);
+    transition: background 0.3s, width 0.3s; cursor: pointer;
+  }
+  .nav .dot.active { background: var(--accent); width: 20px; border-radius: 4px; }
+
+  .brand {
+    position: fixed; top: 24px; left: 32px; font-size: 13px; font-weight: 600;
+    color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; z-index: 100;
+  }
+  .date {
+    position: fixed; top: 24px; right: 32px; font-size: 13px;
+    color: var(--text-muted); z-index: 100;
+  }
+</style>
+</head>
+<body>
+<div class="brand">CenturionAI Consulting</div>
+<div class="date">March 2026</div>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 1: Title -->
+  <div class="slide slide--title active" data-index="0">
+    <div class="overline">UX Review &bull; March 2026</div>
+    <h1>CenturionAI</h1>
+    <div class="subtitle">AI implementation that actually works — a comprehensive UX review of the consulting site, service ladder, and conversion experience.</div>
+  </div>
+
+  <!-- Slide 2: Score -->
+  <div class="slide slide--score" data-index="1">
+    <div class="score-ring">
+      <div class="score-inner">
+        <div class="score-num">8.0</div>
+        <div class="score-of">out of 10</div>
+      </div>
+    </div>
+    <h3>Overall UX Score</h3>
+    <p>Impressive service-led site with interactive mockups that sell the value. Held back by a preview domain URL, console errors, and zero social proof. The bones are excellent.</p>
+  </div>
+
+  <!-- Slide 3: Service Ladder -->
+  <div class="slide slide--section" data-index="2">
+    <div class="section-number">01</div>
+    <h2>The Service Ladder</h2>
+    <div class="section-sub">A four-tier progression from tech basics to full AI engineering — brilliantly structured</div>
+  </div>
+
+  <!-- Slide 4: Homepage -->
+  <div class="slide slide--image" data-index="3">
+    <div class="slide-header">
+      <h3>Homepage — Bold, Authority-First Positioning</h3>
+      <span class="tag">Desktop 1280px</span>
+    </div>
+    <div class="image-container">
+      <img src="centurionai-homepage-full.png" alt="CenturionAI Homepage">
+    </div>
+    <div class="caption">The hero's serif headline "The AI advantage is real. We help you build it." establishes authority immediately. Single CTA keeps focus.</div>
+  </div>
+
+  <!-- Slide 5: Service Ladder Detail -->
+  <div class="slide slide--pricing" data-index="4">
+    <h3>Four Clear Entry Points</h3>
+    <div class="pricing-sub">Each tier leads naturally into the next — clients grow with you</div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="card-badge">Start Here</div>
+        <div class="card-title">Fundamentals</div>
+        <div class="card-desc">The tech foundation every business needs before AI can work.</div>
+        <div class="card-price">$297/mo</div>
+        <div class="card-note">Website + CRM + Phone</div>
+        <ul class="card-features">
+          <li>Modern website built to convert</li>
+          <li>Business phone + missed-call text-back</li>
+          <li>CRM, invoicing, booking in one platform</li>
+        </ul>
+      </div>
+      <div class="pricing-card featured">
+        <div class="card-badge" style="color: var(--green);">Most Popular</div>
+        <div class="card-title">Strategy</div>
+        <div class="card-desc">Know exactly where AI fits and what it's worth.</div>
+        <div class="card-price">$1,500</div>
+        <div class="card-note">One-time audit</div>
+        <ul class="card-features">
+          <li>AI readiness assessment</li>
+          <li>Opportunity matrix with ROI</li>
+          <li>Implementation roadmap</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <div class="card-badge" style="color: var(--amber);">Most Valuable</div>
+        <div class="card-title">Transformation</div>
+        <div class="card-desc">Make your team AI-powered in 2 weeks.</div>
+        <div class="card-price">$3,000+</div>
+        <div class="card-note">Platform setup + training</div>
+        <ul class="card-features">
+          <li>Platform setup + config</li>
+          <li>Custom workflows</li>
+          <li>Hands-on team training</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <div class="card-badge">Ongoing</div>
+        <div class="card-title">Engineering</div>
+        <div class="card-desc">Your AI engineering team without the headcount.</div>
+        <div class="card-price">$6K/mo+</div>
+        <div class="card-note">10-40 hrs/week</div>
+        <ul class="card-features">
+          <li>Custom AI agents + tools</li>
+          <li>Full-stack apps, APIs</li>
+          <li>Weekly sprints, real deliverables</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: Interactive Mockups -->
+  <div class="slide slide--section" data-index="5">
+    <div class="section-number">02</div>
+    <h2>Interactive Mockups</h2>
+    <div class="section-sub">Each service tier has a live mockup showing what clients actually get — this is the strongest selling element</div>
+  </div>
+
+  <!-- Slide 7: Mockup Analysis -->
+  <div class="slide slide--text" data-index="6">
+    <div class="text-layout">
+      <div class="text-left">
+        <h3>Selling with Proof, Not Promises</h3>
+        <p>The site's secret weapon is four interactive mockups — one per service tier. The Business Dashboard (Fundamentals) shows real metrics. The AI Opportunity Matrix (Strategy) shows ranked opportunities with dollar values. The Platform Setup Progress (Transformation) shows a checklist. The Sprint Board (Engineering) shows a kanban view. These make the intangible tangible.</p>
+      </div>
+      <div class="text-right">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Business Dashboard</span>
+            <span class="value">32 leads/wk, 97% response, $18K collected</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Opportunity Matrix</span>
+            <span class="value">5 opportunities, $21,400/mo total ROI projection</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Platform Progress</span>
+            <span class="value">Claude, ChatGPT, Gemini, Copilot setup tracker</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Sprint Board</span>
+            <span class="value">Kanban with To Do / In Progress / Done columns</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Tech Logo Bar</span>
+            <span class="value">Claude, ChatGPT, Gemini, Copilot, Cursor, n8n, Make, Zapier</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 8: Mobile -->
+  <div class="slide slide--section" data-index="7">
+    <div class="section-number">03</div>
+    <h2>Mobile & Technical</h2>
+    <div class="section-sub">Responsive behavior and technical health of the Vercel deployment</div>
+  </div>
+
+  <!-- Slide 9: Mobile + Issues -->
+  <div class="slide slide--dual" data-index="8">
+    <div class="slide-header">
+      <h3>Mobile Viewport & Console Health</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot"></span> iPhone 13 — 375 x 812</div>
+        <img src="centurionai-mobile.png" alt="CenturionAI Mobile" style="max-height: 60vh; object-fit: contain; margin: 0 auto; display: block;">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 20px; justify-content: center;">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Responsive Layout</span>
+            <span class="value">Hamburger menu, cards stack, CTAs accessible</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Typography</span>
+            <span class="value">Serif headline scales beautifully on mobile</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon red">&#10007;</div>
+          <div class="metric-text">
+            <span class="label">Console Errors</span>
+            <span class="value">4 errors: next-auth session + favicon 404</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon red">&#10007;</div>
+          <div class="metric-text">
+            <span class="label">Domain</span>
+            <span class="value">v0-centurion-ai-si.vercel.app — not a real domain</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon amber">!</div>
+          <div class="metric-text">
+            <span class="label">Social Links</span>
+            <span class="value">Twitter/LinkedIn in footer — likely dead links</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 10: Credibility -->
+  <div class="slide slide--section" data-index="9">
+    <div class="section-number">04</div>
+    <h2>The Credibility Gap</h2>
+    <div class="section-sub">The site sells $6K-$24K/mo engagements from a Vercel preview URL with zero proof</div>
+  </div>
+
+  <!-- Slide 11: Issues -->
+  <div class="slide slide--list" data-index="10">
+    <h3>Critical Issues</h3>
+    <div class="list-grid">
+      <div class="list-item">
+        <div class="num critical">!</div>
+        <div class="item-text">
+          <div class="item-title">Vercel Preview URL</div>
+          <div class="item-desc">v0-centurion-ai-si.vercel.app screams "prototype". Buy centurionai.com and deploy. This alone could be costing you deals.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num critical">!</div>
+        <div class="item-text">
+          <div class="item-title">Zero Social Proof</div>
+          <div class="item-desc">No testimonials, case studies, or client logos anywhere. For $6K+/mo consulting, this is a deal-killer. Add even 1-2 anonymized case studies.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">2</div>
+        <div class="item-text">
+          <div class="item-title">Console Errors</div>
+          <div class="item-desc">next-auth CLIENT_FETCH_ERROR on every page load. Either configure auth properly or remove the dependency.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">3</div>
+        <div class="item-text">
+          <div class="item-title">Missing Favicon</div>
+          <div class="item-desc">404 on favicon.ico. Tabs show a generic icon. Add a simple "C" favicon matching the logo.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">4</div>
+        <div class="item-text">
+          <div class="item-title">Unverified Stats</div>
+          <div class="item-desc">"30+ location healthcare network" and "5+ years in healthcare technology" — validate or soften these claims.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">5</div>
+        <div class="item-text">
+          <div class="item-title">Contact Form Backend</div>
+          <div class="item-desc">Need to verify "Get My Recommendation" form actually delivers submissions. Test end-to-end before sending traffic.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 12: Quick Wins -->
+  <div class="slide slide--list" data-index="11">
+    <h3>Quick Wins — This Week</h3>
+    <div class="list-grid">
+      <div class="list-item">
+        <div class="num">1</div>
+        <div class="item-text">
+          <div class="item-title">Buy & Deploy to Real Domain</div>
+          <div class="item-desc">centurionai.com or centurion-ai.com. Set up Vercel custom domain. Takes 15 minutes.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">2</div>
+        <div class="item-text">
+          <div class="item-title">Add Favicon + OG Images</div>
+          <div class="item-desc">Simple "C" icon for tabs, branded social preview image for link shares. 30 minutes.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">3</div>
+        <div class="item-text">
+          <div class="item-title">Fix Console Errors</div>
+          <div class="item-desc">Remove next-auth if not using auth, or configure the session endpoint. Technical prospects will notice.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">4</div>
+        <div class="item-text">
+          <div class="item-title">Write First Case Study</div>
+          <div class="item-desc">Even a "how we built Centurion Coach with AI" self-referential case study beats zero proof.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 13: Summary -->
+  <div class="slide slide--title" data-index="12">
+    <div class="overline">Summary</div>
+    <h1>Get a Domain.</h1>
+    <div class="subtitle">The site is genuinely impressive — the service ladder, interactive mockups, and content are enterprise-grade. But you're selling $24K/mo engagements from a Vercel preview URL. Buy the domain. Fix the errors. Add one case study. Then start outbound.</div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button id="prev">&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <button id="next">&#8594;</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+  const dotsEl = document.getElementById('dots');
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(i);
+    dotsEl.appendChild(dot);
+  });
+  function goTo(n) {
+    if (n < 0 || n >= slides.length) return;
+    slides[current].classList.remove('active');
+    slides[current].classList.add('exit');
+    setTimeout(() => slides[current === n ? current : (current)].classList.remove('exit'), 500);
+    current = n;
+    slides[current].classList.add('active');
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+  document.getElementById('prev').onclick = () => goTo(current - 1);
+  document.getElementById('next').onclick = () => goTo(current + 1);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+  });
+</script>
+</body>
+</html>

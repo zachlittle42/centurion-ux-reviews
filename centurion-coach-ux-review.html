@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centurion Coach — Full Product UX Review March 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0f1a;
+    --surface: #111827;
+    --surface-2: #1a2234;
+    --border: #2a3548;
+    --accent: #3b82f6;
+    --accent-glow: rgba(59, 130, 246, 0.15);
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --text: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+  }
+
+  html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, sans-serif; }
+
+  .deck { height: 100vh; overflow: hidden; position: relative; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 60px 80px;
+    opacity: 0; transform: translateX(40px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+  .slide.active {
+    opacity: 1; transform: translateX(0); pointer-events: all;
+  }
+  .slide.exit {
+    opacity: 0; transform: translateX(-40px);
+  }
+
+  /* Slide layouts */
+  .slide--title {
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 40%, rgba(59,130,246,0.08) 0%, transparent 70%);
+  }
+  .slide--title .overline {
+    font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+  }
+  .slide--title h1 {
+    font-family: 'Playfair Display', serif; font-size: 72px; font-weight: 900;
+    line-height: 1.05; margin-bottom: 24px;
+    background: linear-gradient(135deg, #fff 30%, #94a3b8 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .slide--title .subtitle {
+    font-size: 20px; color: var(--text-secondary); max-width: 600px; line-height: 1.6;
+  }
+
+  .slide--section {
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 50%, rgba(59,130,246,0.06) 0%, transparent 60%);
+  }
+  .slide--section .section-number {
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    background: var(--accent-glow); border: 1px solid rgba(59,130,246,0.3);
+    padding: 6px 16px; border-radius: 20px; display: inline-block; margin-bottom: 20px;
+  }
+  .slide--section h2 {
+    font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 800;
+    margin-bottom: 16px; line-height: 1.1;
+  }
+  .slide--section .section-sub {
+    font-size: 18px; color: var(--text-secondary); max-width: 550px;
+  }
+
+  .slide--image { padding: 40px 60px; }
+  .slide--image .slide-header {
+    width: 100%; display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px;
+  }
+  .slide--image .slide-header h3 {
+    font-size: 28px; font-weight: 700;
+  }
+  .slide--image .slide-header .tag {
+    font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-glow); border: 1px solid rgba(59,130,246,0.25);
+    padding: 4px 12px; border-radius: 12px;
+  }
+  .slide--image .image-container {
+    flex: 1; width: 100%; display: flex; justify-content: center; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; position: relative;
+  }
+  .slide--image .image-container img {
+    max-height: 70vh; max-width: 100%; object-fit: contain;
+  }
+  .slide--image .caption {
+    margin-top: 16px; font-size: 14px; color: var(--text-muted); text-align: center;
+  }
+
+  .slide--dual { padding: 40px 60px; }
+  .slide--dual .slide-header {
+    width: 100%; margin-bottom: 24px;
+  }
+  .slide--dual .slide-header h3 { font-size: 28px; font-weight: 700; }
+  .slide--dual .dual-grid {
+    flex: 1; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .slide--dual .dual-grid .image-frame {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .slide--dual .dual-grid .image-frame .frame-label {
+    padding: 12px 20px; font-size: 13px; font-weight: 600; color: var(--text-secondary);
+    border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px;
+  }
+  .slide--dual .dual-grid .image-frame .frame-label .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+  }
+  .slide--dual .dual-grid .image-frame img {
+    width: 100%; height: auto; object-fit: contain;
+  }
+
+  .slide--text { padding: 60px 100px; }
+  .slide--text .text-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; width: 100%; max-width: 1200px;
+  }
+  .slide--text .text-left h3 {
+    font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 800;
+    margin-bottom: 16px; line-height: 1.15;
+  }
+  .slide--text .text-left p {
+    font-size: 16px; color: var(--text-secondary); line-height: 1.7;
+  }
+  .slide--text .text-right { display: flex; flex-direction: column; gap: 16px; }
+  .slide--text .metric-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 24px; display: flex; align-items: center; gap: 16px;
+  }
+  .slide--text .metric-card .metric-icon {
+    width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center;
+    justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .metric-card .metric-icon.green { background: rgba(34,197,94,0.12); color: var(--green); }
+  .metric-card .metric-icon.amber { background: rgba(245,158,11,0.12); color: var(--amber); }
+  .metric-card .metric-icon.red { background: rgba(239,68,68,0.12); color: var(--red); }
+  .metric-card .metric-icon.blue { background: var(--accent-glow); color: var(--accent); }
+  .metric-card .metric-text { display: flex; flex-direction: column; }
+  .metric-card .metric-text .label { font-size: 13px; color: var(--text-muted); margin-bottom: 2px; }
+  .metric-card .metric-text .value { font-size: 16px; font-weight: 600; }
+
+  .slide--list { padding: 60px 100px; }
+  .slide--list h3 {
+    font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 800;
+    margin-bottom: 40px; line-height: 1.15;
+  }
+  .slide--list .list-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 1100px;
+  }
+  .slide--list .list-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 24px 28px; display: flex; gap: 16px; align-items: flex-start;
+  }
+  .slide--list .list-item .num {
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    background: var(--accent-glow); border: 1px solid rgba(59,130,246,0.25);
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .slide--list .list-item .item-text .item-title {
+    font-size: 15px; font-weight: 600; margin-bottom: 4px;
+  }
+  .slide--list .list-item .item-text .item-desc {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.5;
+  }
+
+  .slide--score { text-align: center; }
+  .slide--score .score-ring {
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 4px solid var(--border); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 32px; position: relative;
+    background: conic-gradient(var(--accent) 0deg 306deg, var(--border) 306deg 360deg);
+  }
+  .slide--score .score-ring .score-inner {
+    width: 172px; height: 172px; border-radius: 50%; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .slide--score .score-ring .score-num {
+    font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 900;
+    background: linear-gradient(135deg, #fff, #3b82f6);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .slide--score .score-ring .score-of { font-size: 16px; color: var(--text-muted); }
+  .slide--score h3 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+  .slide--score p { font-size: 16px; color: var(--text-secondary); max-width: 500px; }
+
+  /* Nav */
+  .nav {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 12px; z-index: 100;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 40px;
+    padding: 8px 16px;
+  }
+  .nav button {
+    background: none; border: 1px solid var(--border); color: var(--text);
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+    font-size: 16px;
+  }
+  .nav button:hover { background: var(--surface-2); border-color: var(--accent); }
+  .nav .progress { font-size: 13px; color: var(--text-muted); min-width: 40px; text-align: center; }
+  .nav .dots { display: flex; gap: 6px; }
+  .nav .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--border);
+    transition: background 0.3s, width 0.3s; cursor: pointer;
+  }
+  .nav .dot.active { background: var(--accent); width: 20px; border-radius: 4px; }
+
+  .slide--toc { padding: 60px 80px; }
+  .slide--toc h3 {
+    font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 800;
+    margin-bottom: 40px; text-align: center;
+  }
+  .slide--toc .toc-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+    width: 100%; max-width: 1100px;
+  }
+  .slide--toc .toc-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 24px; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .slide--toc .toc-item:hover { border-color: var(--accent); background: var(--surface-2); }
+  .slide--toc .toc-item .toc-num {
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    background: var(--accent-glow); border: 1px solid rgba(59,130,246,0.25);
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .slide--toc .toc-item .toc-text .toc-title {
+    font-size: 15px; font-weight: 600; margin-bottom: 3px;
+  }
+  .slide--toc .toc-item .toc-text .toc-desc {
+    font-size: 12px; color: var(--text-muted); line-height: 1.4;
+  }
+  .slide--toc .toc-item .toc-slides {
+    font-size: 11px; color: var(--text-muted); margin-top: 6px;
+  }
+
+  .brand {
+    position: fixed; top: 24px; left: 32px; font-size: 13px; font-weight: 600;
+    color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; z-index: 100;
+  }
+  .date {
+    position: fixed; top: 24px; right: 32px; font-size: 13px;
+    color: var(--text-muted); z-index: 100;
+  }
+</style>
+</head>
+<body>
+<div class="brand">Centurion Coach</div>
+<div class="date">March 2026</div>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 1: Title -->
+  <div class="slide slide--title active" data-index="0">
+    <div class="overline">Full Product UX Review &bull; March 2026</div>
+    <h1>Centurion Coach</h1>
+    <div class="subtitle">A comprehensive UX review of the consumer app, clinic dashboard, marketing site, and mobile experience — covering every screen shipped to date.</div>
+  </div>
+
+  <!-- Slide 2: Table of Contents -->
+  <div class="slide slide--toc" data-index="1">
+    <h3>What We Reviewed</h3>
+    <div class="toc-grid">
+      <div class="toc-item" onclick="goTo(3)">
+        <div class="toc-num">01</div>
+        <div class="toc-text">
+          <div class="toc-title">Marketing Site</div>
+          <div class="toc-desc">Homepage, onboarding quiz, conversion flow</div>
+          <div class="toc-slides">Slides 4-6</div>
+        </div>
+      </div>
+      <div class="toc-item" onclick="goTo(6)">
+        <div class="toc-num">02</div>
+        <div class="toc-text">
+          <div class="toc-title">Clinic Landing</div>
+          <div class="toc-desc">B2B2C pitch, lead qualification, partnership flow</div>
+          <div class="toc-slides">Slides 7-9</div>
+        </div>
+      </div>
+      <div class="toc-item" onclick="goTo(9)">
+        <div class="toc-num">03</div>
+        <div class="toc-text">
+          <div class="toc-title">Patient App Core</div>
+          <div class="toc-desc">Dashboard, nutrition, training, AI coach</div>
+          <div class="toc-slides">Slides 10-13</div>
+        </div>
+      </div>
+      <div class="toc-item" onclick="goTo(13)">
+        <div class="toc-num">04</div>
+        <div class="toc-text">
+          <div class="toc-title">Analytics & Progress</div>
+          <div class="toc-desc">Metrics, heatmaps, weekly review, wellness radar</div>
+          <div class="toc-slides">Slides 14-16</div>
+        </div>
+      </div>
+      <div class="toc-item" onclick="goTo(16)">
+        <div class="toc-num">05</div>
+        <div class="toc-text">
+          <div class="toc-title">Profile & Metabolism</div>
+          <div class="toc-desc">Adaptive TDEE, metabolic profiling, program config</div>
+          <div class="toc-slides">Slides 17-18</div>
+        </div>
+      </div>
+      <div class="toc-item" onclick="goTo(18)">
+        <div class="toc-num">06</div>
+        <div class="toc-text">
+          <div class="toc-title">Empty States</div>
+          <div class="toc-desc">Body composition, supplements, compounds</div>
+          <div class="toc-slides">Slides 19-20</div>
+        </div>
+      </div>
+      <div class="toc-item" onclick="goTo(20)">
+        <div class="toc-num">07</div>
+        <div class="toc-text">
+          <div class="toc-title">Clinic Dashboard</div>
+          <div class="toc-desc">Multi-location overview, patient detail, staff</div>
+          <div class="toc-slides">Slides 21-23</div>
+        </div>
+      </div>
+      <div class="toc-item" onclick="goTo(23)">
+        <div class="toc-num">08</div>
+        <div class="toc-text">
+          <div class="toc-title">Mobile Experience</div>
+          <div class="toc-desc">Marketing responsive vs native app comparison</div>
+          <div class="toc-slides">Slides 24-25</div>
+        </div>
+      </div>
+      <div class="toc-item" onclick="goTo(25)">
+        <div class="toc-num">09</div>
+        <div class="toc-text">
+          <div class="toc-title">Issues & Quick Wins</div>
+          <div class="toc-desc">8 issues to fix, 6 quick wins to ship</div>
+          <div class="toc-slides">Slides 26-28</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Score -->
+  <div class="slide slide--score" data-index="2">
+    <div class="score-ring">
+      <div class="score-inner">
+        <div class="score-num">8.5</div>
+        <div class="score-of">out of 10</div>
+      </div>
+    </div>
+    <h3>Overall UX Score</h3>
+    <p>A genuinely functional health platform with AI coaching, adaptive TDEE, and clinic management. The product depth is impressive — what's missing is users.</p>
+  </div>
+
+  <!-- Slide 3: Section 01 — Marketing Site -->
+  <div class="slide slide--section" data-index="3">
+    <div class="section-number">01</div>
+    <h2>Marketing Site</h2>
+    <div class="section-sub">centurionmetrics.com — the public-facing homepage that sells the product</div>
+  </div>
+
+  <!-- Slide 4: Homepage Screenshot -->
+  <div class="slide slide--image" data-index="4">
+    <div class="slide-header">
+      <h3>Homepage — The Dashboard Mockup Sells It</h3>
+      <span class="tag">Desktop 1280px</span>
+    </div>
+    <div class="image-container">
+      <img src="coach-homepage-full.png" alt="Centurion Coach Homepage">
+    </div>
+    <div class="caption">The interactive dashboard mockup is the strongest visual element — it communicates the product's depth before a single word is read.</div>
+  </div>
+
+  <!-- Slide 5: Quiz Screenshot + Analysis -->
+  <div class="slide slide--dual" data-index="5">
+    <div class="slide-header">
+      <h3>Onboarding Quiz — Email Gate + Social Proof</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot"></span> Quiz Flow — 10-Step Progress</div>
+        <img src="coach-quiz.png" alt="Centurion Coach Onboarding Quiz">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 20px; justify-content: center;">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Social Proof</span>
+            <span class="value">"Rated 4.8/5 by GLP-1 users" — smart placement</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Progress Bar</span>
+            <span class="value">10-step progress indicator reduces dropout anxiety</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Personalization</span>
+            <span class="value">Collects goals, body stats, and activity level upfront</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon amber">!</div>
+          <div class="metric-text">
+            <span class="label">Email Gate First</span>
+            <span class="value">Email is the first input — may reduce completion rate vs. asking it last</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: Section 02 — Clinic Landing -->
+  <div class="slide slide--section" data-index="6">
+    <div class="section-number">02</div>
+    <h2>Clinic Landing</h2>
+    <div class="section-sub">centurionmetrics.com/clinics — the B2B2C pitch for weight management practices</div>
+  </div>
+
+  <!-- Slide 7: Clinic Page Screenshot -->
+  <div class="slide slide--image" data-index="7">
+    <div class="slide-header">
+      <h3>Clinic Landing — Problem-First Positioning</h3>
+      <span class="tag">B2B2C</span>
+    </div>
+    <div class="image-container">
+      <img src="coach-clinics-full.png" alt="Centurion Coach Clinics Page">
+    </div>
+    <div class="caption">"Clinics prescribe GLP-1s but lack the tools to support patients between visits" — a sharp problem statement that resonates with practice owners.</div>
+  </div>
+
+  <!-- Slide 8: Clinic Page Analysis -->
+  <div class="slide slide--text" data-index="8">
+    <div class="text-layout">
+      <div class="text-left">
+        <h3>The Clinic Page Is Sales-Ready</h3>
+        <p>Smart audience segmentation — the nav swaps messaging when on the clinic page. The patient dashboard mockup shows real data (adherence %, patient table), making it easy for a clinic owner to imagine their patients on the platform. The contact form includes a patient count dropdown for lead qualification, and the 3-step partnership flow (Demo, Customize, Roll Out) reduces perceived friction.</p>
+      </div>
+      <div class="text-right">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Audience Segmentation</span>
+            <span class="value">Separate nav + messaging for clinic visitors</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Dashboard Mockup</span>
+            <span class="value">Patient table with adherence, status, weight data</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Lead Qualification</span>
+            <span class="value">Contact form with clinic name + patient count dropdown</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Partnership Flow</span>
+            <span class="value">3-step onboarding: Demo, Customize, Roll Out</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon amber">!</div>
+          <div class="metric-text">
+            <span class="label">Scale Perception</span>
+            <span class="value">Mockup shows only 6 patients — real dashboard has 100</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon amber">!</div>
+          <div class="metric-text">
+            <span class="label">Social Proof</span>
+            <span class="value">No clinic testimonials or case studies</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 9: Section 03 — Patient App Core -->
+  <div class="slide slide--section" data-index="9">
+    <div class="section-number">03</div>
+    <h2>Patient App Core</h2>
+    <div class="section-sub">coach.centurionmetrics.com — the authenticated web app where users track daily health</div>
+  </div>
+
+  <!-- Slide 10: Dashboard Screenshot + Analysis -->
+  <div class="slide slide--dual" data-index="10">
+    <div class="slide-header">
+      <h3>Dashboard — AI Coaching Meets Daily Habits</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot"></span> Patient Dashboard</div>
+        <img src="coach-dashboard.png" alt="Centurion Coach Dashboard">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">AI Coaching Card</span>
+            <span class="value">Personalized daily insights from real data ("1364/2000 cal", "losing_too_fast flag")</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Daily Habits Checklist</span>
+            <span class="value">Log weight, hit protein, stay under calories — clear daily goals</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Metric Cards</span>
+            <span class="value">Weight 235.5 lbs, Calories 1,364, Steps 12,901 — at-a-glance KPIs</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">78-Day Streak</span>
+            <span class="value">Logging streak prominently displayed — gamification that works</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Quick Action FAB</span>
+            <span class="value">Floating action button for fast meal/weight/workout logging</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon blue">&#9998;</div>
+          <div class="metric-text">
+            <span class="label">Energy Balance</span>
+            <span class="value">Weekly calorie budget + 7-day weight average visible</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 11: Nutrition Screenshot + Analysis -->
+  <div class="slide slide--dual" data-index="11">
+    <div class="slide-header">
+      <h3>Nutrition — Macro Tracking with TDEE Context</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot"></span> Nutrition Page</div>
+        <img src="coach-meals.png" alt="Centurion Coach Nutrition Page">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Calorie Ring</span>
+            <span class="value">Daily summary: 0/2,910 cal consumed with visual progress ring</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">TDEE Display</span>
+            <span class="value">3,560 TDEE shown with target range (2,850-2,950)</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Macro Progress Bars</span>
+            <span class="value">Protein 0/182g, Carbs 0/260g, Fat, Fiber — per-macro tracking</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Meal Slots</span>
+            <span class="value">Breakfast / Lunch / Dinner / Snacks with + buttons for each</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon blue">&#9998;</div>
+          <div class="metric-text">
+            <span class="label">Tab Navigation</span>
+            <span class="value">Tracking, Plan, Grocery, Fasting sub-tabs — depth without clutter</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon blue">&#9998;</div>
+          <div class="metric-text">
+            <span class="label">Top Nav Tabs</span>
+            <span class="value">Food, Activity, Supplements, Compounds, Fasting — full scope</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 12: Dual — Training + AI Coach -->
+  <div class="slide slide--dual" data-index="12">
+    <div class="slide-header">
+      <h3>Training + AI Coach — Activity Tracking Meets Conversational AI</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot" style="background: var(--amber);"></span> Activity Page — Rest Day</div>
+        <img src="coach-training.png" alt="Training/Activity Page">
+      </div>
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot"></span> AI Coach — Chat Interface</div>
+        <img src="coach-ai-coach.png" alt="AI Coach Chat Interface">
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 13: Section 04 — Analytics & Progress -->
+  <div class="slide slide--section" data-index="13">
+    <div class="section-number">04</div>
+    <h2>Analytics &amp; Progress</h2>
+    <div class="section-sub">Deep metrics, heatmaps, and weekly reviews — the data layer that drives behavior change</div>
+  </div>
+
+  <!-- Slide 14: Metrics Full Page -->
+  <div class="slide slide--dual" data-index="14">
+    <div class="slide-header">
+      <h3>Full-Page Trends — The Analytics Engine</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot"></span> Metrics / Trends Page</div>
+        <img src="coach-metrics.png" alt="Centurion Coach Metrics Page">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Wellness Radar</span>
+            <span class="value">6-axis chart: Nutrition, Protein, Logging, Activity, Weight, Consistency</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Calorie Budget Table</span>
+            <span class="value">Day-by-day TDEE vs actual — weekly deficit/surplus math</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Logging Heatmap</span>
+            <span class="value">GitHub-style grid: 223 meals logged in 12 weeks</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Week-over-Week Table</span>
+            <span class="value">Comparison table for weight, calories, steps, protein</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon blue">&#9998;</div>
+          <div class="metric-text">
+            <span class="label">Process Goals</span>
+            <span class="value">Meal logging %, calorie target %, protein target %, weigh-in rate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 15: Weekly Review -->
+  <div class="slide slide--dual" data-index="15">
+    <div class="slide-header">
+      <h3>Weekly Review — AI-Generated Progress Summary</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot" style="background: var(--amber);"></span> Weekly Review</div>
+        <img src="coach-review.png" alt="Centurion Coach Weekly Review">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+        <div class="metric-card">
+          <div class="metric-icon amber">!</div>
+          <div class="metric-text">
+            <span class="label">Wellness Score Ring</span>
+            <span class="value">48/100 — honest scoring, not inflated feel-good metrics</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Week Summary</span>
+            <span class="value">7 days logged, 1926 avg calories, 0 workouts — brutally clear</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">AI Insight Text</span>
+            <span class="value">GPT-generated analysis of the week's patterns and recommendations</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon blue">&#9998;</div>
+          <div class="metric-text">
+            <span class="label">Paginated Flow</span>
+            <span class="value">1 of 6 review steps with week-over-week navigation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 16: Section 05 — Profile & Metabolism -->
+  <div class="slide slide--section" data-index="16">
+    <div class="section-number">05</div>
+    <h2>Profile &amp; Metabolism</h2>
+    <div class="section-sub">Adaptive TDEE, metabolic profiling, and program configuration — the engine under the hood</div>
+  </div>
+
+  <!-- Slide 17: Profile Screenshot + Analysis -->
+  <div class="slide slide--dual" data-index="17">
+    <div class="slide-header">
+      <h3>Profile — Adaptive TDEE is the Differentiator</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot"></span> Profile Page</div>
+        <img src="coach-profile.png" alt="Centurion Coach Profile">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Adaptive TDEE</span>
+            <span class="value">"Your true daily burn: 3,560" with confidence range (3,406-3,715)</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Formula vs Actual</span>
+            <span class="value">"You burn ~686 more cal/day than the formula predicted"</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">TDEE Trend Chart</span>
+            <span class="value">30-day metabolic trend line — personalized over time</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Metabolic Profile</span>
+            <span class="value">BMR 2,090, TDEE 3,560, daily macro targets: 182g P, 260g C, 59g F</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon blue">&#9998;</div>
+          <div class="metric-text">
+            <span class="label">Program Settings</span>
+            <span class="value">Weight Management: Active, plus Progress, Body, Preferences, Account sections</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 18: Section 06 — Empty States -->
+  <div class="slide slide--section" data-index="18">
+    <div class="section-number">06</div>
+    <h2>Empty States &amp; Secondary Pages</h2>
+    <div class="section-sub">Body composition, supplements, and compounds — pages waiting for user content</div>
+  </div>
+
+  <!-- Slide 19: Dual — Body + Supplements Empty States -->
+  <div class="slide slide--dual" data-index="19">
+    <div class="slide-header">
+      <h3>Empty States — Clean But Sparse</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot" style="background: var(--amber);"></span> Body Composition — Empty</div>
+        <img src="coach-body.png" alt="Body Composition Empty State">
+      </div>
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot" style="background: var(--amber);"></span> Supplements — Empty</div>
+        <img src="coach-supplements.png" alt="Supplements Empty State">
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 20: Section 07 — Clinic Dashboard -->
+  <div class="slide slide--section" data-index="20">
+    <div class="section-number">07</div>
+    <h2>Clinic Dashboard</h2>
+    <div class="section-sub">The B2B product — clinic-level patient management across multiple locations</div>
+  </div>
+
+  <!-- Slide 21: Clinic Dashboard Screenshot + Analysis -->
+  <div class="slide slide--dual" data-index="21">
+    <div class="slide-header">
+      <h3>Clinic Overview — Multi-Location Patient Management</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot"></span> Clinic Dashboard</div>
+        <img src="clinic-dashboard-viewport.png" alt="Clinic Dashboard Overview">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">KPI Cards</span>
+            <span class="value">4 Locations, 100 Patients, 84% Avg Adherence, 0 Needs Attention</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Location Table</span>
+            <span class="value">Dallas (30), Houston (20), Las Vegas (40), OC Newport (10)</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Patient Table</span>
+            <span class="value">Name, Location, Adherence %, Last Active, Status — sortable</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon blue">&#9998;</div>
+          <div class="metric-text">
+            <span class="label">Import Tools</span>
+            <span class="value">Import Patients and Import Weight Logs buttons for onboarding</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon blue">&#9998;</div>
+          <div class="metric-text">
+            <span class="label">Navigation</span>
+            <span class="value">Top nav: Overview, Users — clean two-tab structure</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 22: Patient Detail Screenshot + Analysis -->
+  <div class="slide slide--dual" data-index="22">
+    <div class="slide-header">
+      <h3>Patient Detail — Clinical-Grade Tracking</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot"></span> Patient Detail — Sarah Mitchell</div>
+        <img src="clinic-patient.png" alt="Patient Detail View">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">5 KPI Cards</span>
+            <span class="value">Current 164.8, Goal 165, +0.2 to Goal, 87% Adherence, 4 Days In</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Weight Trend Chart</span>
+            <span class="value">Jan 31 — Mar 2, showing -16.7 lbs from program start</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Adherence Mini-Charts</span>
+            <span class="value">Weight Logging 29%, Meal Logging 29%, Activity 43%</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Metabolic Info</span>
+            <span class="value">BMR 1450, TDEE 2029, Meal Logging Rate 87%</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon blue">&#9998;</div>
+          <div class="metric-text">
+            <span class="label">Activity Log</span>
+            <span class="value">Daily weight + meals logged — recent activity feed</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon blue">&#9998;</div>
+          <div class="metric-text">
+            <span class="label">InBody Scans</span>
+            <span class="value">Import section for body composition scan data</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 23: Section 08 — Mobile Experience -->
+  <div class="slide slide--section" data-index="23">
+    <div class="section-number">08</div>
+    <h2>Mobile Experience</h2>
+    <div class="section-sub">Marketing site responsiveness and native app — the primary interface for daily health tracking</div>
+  </div>
+
+  <!-- Slide 24: Dual — Mobile Marketing vs Mobile App -->
+  <div class="slide slide--dual" data-index="24">
+    <div class="slide-header">
+      <h3>Mobile Marketing vs Mobile App</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot"></span> Marketing Site — Mobile Viewport</div>
+        <img src="coach-mobile.png" alt="Mobile Marketing Site" style="max-height: 60vh; object-fit: contain; margin: 0 auto; display: block;">
+      </div>
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot"></span> Native App — Dashboard</div>
+        <img src="coach-app-mobile.png" alt="Mobile App Dashboard" style="max-height: 60vh; object-fit: contain; margin: 0 auto; display: block;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 25: Section 09 — Issues & Quick Wins -->
+  <div class="slide slide--section" data-index="25">
+    <div class="section-number">09</div>
+    <h2>Issues &amp; Quick Wins</h2>
+    <div class="section-sub">What to fix before scaling — ordered by impact on conversion and retention</div>
+  </div>
+
+  <!-- Slide 26: Issues List -->
+  <div class="slide slide--list" data-index="26">
+    <h3>Issues to Address</h3>
+    <div class="list-grid">
+      <div class="list-item">
+        <div class="num" style="background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.25); color: var(--red);">1</div>
+        <div class="item-text">
+          <div class="item-title">No Social Proof Anywhere</div>
+          <div class="item-desc">No testimonials, case studies, or user counts on marketing site or in app. Critical gap for conversion.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num" style="background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.25); color: var(--red);">2</div>
+        <div class="item-text">
+          <div class="item-title">Empty States Too Sparse</div>
+          <div class="item-desc">Body, Supplements, Compounds pages have clear CTAs but no onboarding content or educational context.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num" style="background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.25); color: var(--amber);">3</div>
+        <div class="item-text">
+          <div class="item-title">No Pricing Visible</div>
+          <div class="item-desc">Marketing site has no pricing tiers. Users don't know if the product is free, freemium, or paid.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num" style="background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.25); color: var(--amber);">4</div>
+        <div class="item-text">
+          <div class="item-title">Minimal Footer</div>
+          <div class="item-desc">Missing Terms, About, Contact, and social links. Reduces trust and perceived legitimacy.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num" style="background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.25); color: var(--amber);">5</div>
+        <div class="item-text">
+          <div class="item-title">No Content Marketing</div>
+          <div class="item-desc">No blog or educational content. Missing SEO opportunity for GLP-1, TDEE, and weight management keywords.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num" style="background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.25); color: var(--amber);">6</div>
+        <div class="item-text">
+          <div class="item-title">Clinic Mockup Scale Mismatch</div>
+          <div class="item-desc">Marketing mockup shows 6 patients. Real dashboard has 100 across 4 locations — update the mockup.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">7</div>
+        <div class="item-text">
+          <div class="item-title">Quiz Email Gate First</div>
+          <div class="item-desc">Asking for email as the first quiz input may reduce completion. Consider moving it to the end.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">8</div>
+        <div class="item-text">
+          <div class="item-title">Console Warnings on Metrics</div>
+          <div class="item-desc">Chart width warnings firing in browser console on the metrics page — cosmetic but sloppy.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 27: Quick Wins List -->
+  <div class="slide slide--list" data-index="27">
+    <h3>Quick Wins</h3>
+    <div class="list-grid">
+      <div class="list-item">
+        <div class="num" style="background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.25); color: var(--green);">1</div>
+        <div class="item-text">
+          <div class="item-title">Add Social Proof to Hero</div>
+          <div class="item-desc">1-2 testimonials or an "X users tracking their health" counter below the CTA. Fastest conversion lift.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num" style="background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.25); color: var(--green);">2</div>
+        <div class="item-text">
+          <div class="item-title">Add Pricing Tiers</div>
+          <div class="item-desc">Show Free / Pro / Clinic tiers below the features section. Removes a major friction point.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num" style="background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.25); color: var(--green);">3</div>
+        <div class="item-text">
+          <div class="item-title">Enrich Empty States</div>
+          <div class="item-desc">Add onboarding tips, educational content, and sample data to Body, Supplements, and Compounds pages.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num" style="background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.25); color: var(--green);">4</div>
+        <div class="item-text">
+          <div class="item-title">Update Clinic Marketing Mockup</div>
+          <div class="item-desc">Replace the 6-patient mockup with 20+ patients to better reflect the real product's scale.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num" style="background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.25); color: var(--green);">5</div>
+        <div class="item-text">
+          <div class="item-title">Add OG Images</div>
+          <div class="item-desc">Create Open Graph meta images so link previews look professional on social media and Slack.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num" style="background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.25); color: var(--green);">6</div>
+        <div class="item-text">
+          <div class="item-title">Submit to App Store</div>
+          <div class="item-desc">The mobile app is on TestFlight. Ship it to the App Store to unlock organic discovery.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 28: Summary -->
+  <div class="slide slide--title" data-index="28">
+    <div class="overline">Summary</div>
+    <h1>The Product<br>Is Real.</h1>
+    <div class="subtitle">This isn't a landing page with promises — it's a functional health platform with adaptive TDEE, AI coaching, 78-day streak tracking, and a clinic dashboard managing 100 patients across 4 locations. The product is ahead of the business. Now ship it to users.</div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button id="prev">&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <button id="next">&#8594;</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+  const dotsEl = document.getElementById('dots');
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(i);
+    dotsEl.appendChild(dot);
+  });
+
+  function goTo(n) {
+    if (n < 0 || n >= slides.length) return;
+    slides[current].classList.remove('active');
+    slides[current].classList.add('exit');
+    setTimeout(() => slides[current === n ? current : (current)].classList.remove('exit'), 500);
+    current = n;
+    slides[current].classList.add('active');
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  document.getElementById('prev').onclick = () => goTo(current - 1);
+  document.getElementById('next').onclick = () => goTo(current + 1);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+  });
+</script>
+</body>
+</html>

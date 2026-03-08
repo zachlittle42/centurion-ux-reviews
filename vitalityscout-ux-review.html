@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VitalityScout — UX Review March 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #fafbfc;
+    --surface: #ffffff;
+    --surface-2: #f4f5f7;
+    --border: #e2e5ea;
+    --accent: #f59e0b;
+    --accent-glow: rgba(245, 158, 11, 0.1);
+    --accent-2: #3b82f6;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --text: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #9ca3af;
+  }
+
+  html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, sans-serif; }
+
+  .deck { height: 100vh; overflow: hidden; position: relative; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 60px 80px;
+    opacity: 0; transform: translateX(40px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+  .slide.active { opacity: 1; transform: translateX(0); pointer-events: all; }
+  .slide.exit { opacity: 0; transform: translateX(-40px); }
+
+  .slide--title {
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 40%, rgba(245,158,11,0.06) 0%, transparent 70%);
+  }
+  .slide--title .overline {
+    font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+  }
+  .slide--title h1 {
+    font-family: 'Playfair Display', serif; font-size: 68px; font-weight: 900;
+    line-height: 1.05; margin-bottom: 24px; color: var(--text);
+  }
+  .slide--title h1 .highlight { color: var(--accent); }
+  .slide--title .subtitle {
+    font-size: 20px; color: var(--text-secondary); max-width: 620px; line-height: 1.6;
+  }
+
+  .slide--section {
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 50%, rgba(245,158,11,0.04) 0%, transparent 60%);
+  }
+  .slide--section .section-number {
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    background: var(--accent-glow); border: 1px solid rgba(245,158,11,0.25);
+    padding: 6px 16px; border-radius: 20px; display: inline-block; margin-bottom: 20px;
+  }
+  .slide--section h2 {
+    font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 800;
+    margin-bottom: 16px; line-height: 1.1;
+  }
+  .slide--section .section-sub { font-size: 18px; color: var(--text-secondary); max-width: 550px; }
+
+  .slide--image { padding: 40px 60px; }
+  .slide--image .slide-header {
+    width: 100%; display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px;
+  }
+  .slide--image .slide-header h3 { font-size: 28px; font-weight: 700; }
+  .slide--image .slide-header .tag {
+    font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-glow); border: 1px solid rgba(245,158,11,0.25);
+    padding: 4px 12px; border-radius: 12px;
+  }
+  .slide--image .image-container {
+    flex: 1; width: 100%; display: flex; justify-content: center; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .slide--image .image-container img { max-height: 70vh; max-width: 100%; object-fit: contain; }
+  .slide--image .caption { margin-top: 16px; font-size: 14px; color: var(--text-muted); text-align: center; }
+
+  .slide--dual { padding: 40px 60px; }
+  .slide--dual .slide-header { width: 100%; margin-bottom: 24px; }
+  .slide--dual .slide-header h3 { font-size: 28px; font-weight: 700; }
+  .slide--dual .dual-grid { flex: 1; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .slide--dual .image-frame {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .slide--dual .image-frame .frame-label {
+    padding: 12px 20px; font-size: 13px; font-weight: 600; color: var(--text-secondary);
+    border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px;
+  }
+  .slide--dual .image-frame .frame-label .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+  }
+  .slide--dual .image-frame img { width: 100%; height: auto; object-fit: contain; }
+
+  .slide--text { padding: 60px 100px; }
+  .slide--text .text-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; width: 100%; max-width: 1200px;
+  }
+  .slide--text .text-left h3 {
+    font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 800;
+    margin-bottom: 16px; line-height: 1.15;
+  }
+  .slide--text .text-left p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; }
+  .slide--text .text-right { display: flex; flex-direction: column; gap: 16px; }
+  .metric-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 24px; display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .metric-icon {
+    width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center;
+    justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .metric-icon.green { background: rgba(34,197,94,0.1); color: var(--green); }
+  .metric-icon.amber { background: rgba(245,158,11,0.1); color: var(--amber); }
+  .metric-icon.red { background: rgba(239,68,68,0.1); color: var(--red); }
+  .metric-icon.blue { background: rgba(59,130,246,0.1); color: var(--accent-2); }
+  .metric-text { display: flex; flex-direction: column; }
+  .metric-text .label { font-size: 13px; color: var(--text-muted); margin-bottom: 2px; }
+  .metric-text .value { font-size: 16px; font-weight: 600; }
+
+  .slide--list { padding: 60px 100px; }
+  .slide--list h3 {
+    font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 800;
+    margin-bottom: 40px; line-height: 1.15;
+  }
+  .slide--list .list-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 1100px;
+  }
+  .list-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 24px 28px; display: flex; gap: 16px; align-items: flex-start;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .list-item .num {
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    background: var(--accent-glow); border: 1px solid rgba(245,158,11,0.25);
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .list-item .item-text .item-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .list-item .item-text .item-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+  .slide--score { text-align: center; }
+  .slide--score .score-ring {
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 4px solid var(--border); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 32px;
+    background: conic-gradient(var(--accent) 0deg 306deg, var(--border) 306deg 360deg);
+  }
+  .slide--score .score-ring .score-inner {
+    width: 172px; height: 172px; border-radius: 50%; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .slide--score .score-ring .score-num {
+    font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 900;
+    color: var(--text);
+  }
+  .slide--score .score-ring .score-of { font-size: 16px; color: var(--text-muted); }
+  .slide--score h3 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+  .slide--score p { font-size: 16px; color: var(--text-secondary); max-width: 500px; }
+
+  .nav {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 12px; z-index: 100;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 40px;
+    padding: 8px 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .nav button {
+    background: none; border: 1px solid var(--border); color: var(--text);
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, border-color 0.2s; font-size: 16px;
+  }
+  .nav button:hover { background: var(--surface-2); border-color: var(--accent); }
+  .nav .dots { display: flex; gap: 6px; }
+  .nav .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--border);
+    transition: background 0.3s, width 0.3s; cursor: pointer;
+  }
+  .nav .dot.active { background: var(--accent); width: 20px; border-radius: 4px; }
+
+  .brand {
+    position: fixed; top: 24px; left: 32px; font-size: 13px; font-weight: 600;
+    color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; z-index: 100;
+  }
+  .date {
+    position: fixed; top: 24px; right: 32px; font-size: 13px;
+    color: var(--text-muted); z-index: 100;
+  }
+
+  .stat-row {
+    display: flex; gap: 32px; margin-top: 32px; justify-content: center;
+  }
+  .stat-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 24px 32px; text-align: center; min-width: 160px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .stat-box .stat-num {
+    font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: var(--accent);
+  }
+  .stat-box .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="brand">VitalityScout</div>
+<div class="date">March 2026</div>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 1: Title -->
+  <div class="slide slide--title active" data-index="0">
+    <div class="overline">UX Review &bull; March 2026</div>
+    <h1><span class="highlight">VitalityScout</span></h1>
+    <div class="subtitle">The Wirecutter of healthcare — a comprehensive UX review of the cash-pay health directory and medical tourism platform.</div>
+  </div>
+
+  <!-- Slide 2: Score -->
+  <div class="slide slide--score" data-index="1">
+    <div class="score-ring">
+      <div class="score-inner">
+        <div class="score-num">8.5</div>
+        <div class="score-of">out of 10</div>
+      </div>
+    </div>
+    <h3>Overall UX Score</h3>
+    <p>Excellent information architecture and content quality. The directory does what directories should do — help people compare and decide. Key gaps in SEO fundamentals and monetization.</p>
+  </div>
+
+  <!-- Slide 3: Content Scope -->
+  <div class="slide slide--section" data-index="2">
+    <div class="section-number">01</div>
+    <h2>Content Architecture</h2>
+    <div class="section-sub">Three verticals, 20+ pages, real pricing — a genuine comparison shopping experience</div>
+  </div>
+
+  <!-- Slide 4: Homepage -->
+  <div class="slide slide--image" data-index="3">
+    <div class="slide-header">
+      <h3>Homepage — Category-First Navigation</h3>
+      <span class="tag">Light Theme</span>
+    </div>
+    <div class="image-container">
+      <img src="vitalityscout-homepage-full.png" alt="VitalityScout Homepage">
+    </div>
+    <div class="caption">Three clear verticals — Telehealth, Local Clinics, Medical Tourism — with colored category pills and emoji-rich service cards.</div>
+  </div>
+
+  <!-- Slide 5: Content Analysis -->
+  <div class="slide slide--text" data-index="4">
+    <div class="text-layout">
+      <div class="text-left">
+        <h3>The Directory That Actually Helps</h3>
+        <p>Unlike most healthcare directories that just list providers, VitalityScout provides editorial value: transparent pricing, "best for" tags, savings comparisons, and curated guides. The homepage organizes healthcare into 4 intuitive categories with visual hierarchy that guides users to the right section instantly.</p>
+      </div>
+      <div class="text-right">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Information Architecture</span>
+            <span class="value">4 clear verticals with section-level organization</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Editorial Voice</span>
+            <span class="value">"Best for" tags, pros/cons, honest recommendations</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Pricing Transparency</span>
+            <span class="value">Real prices, savings vs traditional ($17/mo vs $1,000+)</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Medical Tourism</span>
+            <span class="value">8 destinations, 6 procedure types — differentiator</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: Section -->
+  <div class="slide slide--section" data-index="5">
+    <div class="section-number">02</div>
+    <h2>Provider Listings</h2>
+    <div class="section-sub">The comparison shopping experience — where users make decisions</div>
+  </div>
+
+  <!-- Slide 7: Labs Page -->
+  <div class="slide slide--image" data-index="6">
+    <div class="slide-header">
+      <h3>At-Home Labs — 7 Providers with Real Pricing</h3>
+      <span class="tag">Comparison View</span>
+    </div>
+    <div class="image-container">
+      <img src="vitalityscout-labs.png" alt="VitalityScout Labs Page">
+    </div>
+    <div class="caption">Each provider card shows pricing, descriptions, "best for" tags, and Featured badges. SuperPower at $17/mo vs $1,000+ traditional — savings are clear.</div>
+  </div>
+
+  <!-- Slide 8: Provider UX Analysis -->
+  <div class="slide slide--text" data-index="7">
+    <div class="text-layout">
+      <div class="text-left">
+        <h3>Provider Cards That Convert</h3>
+        <p>The listing page UX is strong: featured badges, pricing with savings context, "best for" tags that help users self-select, and View Details links to deep-dive pages. The sort option ("Sort: Recommended") suggests editorial curation rather than pay-to-play. Adding affiliate links here would monetize without degrading trust.</p>
+      </div>
+      <div class="text-right">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Card Design</span>
+            <span class="value">Name, price, description, tags, CTA — complete</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Savings Context</span>
+            <span class="value">"vs $1,000+ for similar testing" — powerful framing</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Related Resources</span>
+            <span class="value">Guide + FAQ links below listings — builds trust</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon amber">!</div>
+          <div class="metric-text">
+            <span class="label">No Affiliate Links</span>
+            <span class="value">View Details goes to internal page — missing revenue</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon amber">!</div>
+          <div class="metric-text">
+            <span class="label">No Last Updated Date</span>
+            <span class="value">Pricing could be stale — users can't tell</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 9: Section -->
+  <div class="slide slide--section" data-index="8">
+    <div class="section-number">03</div>
+    <h2>Mobile & Responsive</h2>
+    <div class="section-sub">Most healthcare research happens on phones — does the directory deliver?</div>
+  </div>
+
+  <!-- Slide 10: Mobile + Desktop side by side -->
+  <div class="slide slide--dual" data-index="9">
+    <div class="slide-header">
+      <h3>Responsive Across Viewports</h3>
+    </div>
+    <div class="dual-grid">
+      <div class="image-frame">
+        <div class="frame-label"><span class="dot"></span> Mobile — 375 x 812</div>
+        <img src="vitalityscout-mobile.png" alt="VitalityScout Mobile" style="max-height: 60vh; object-fit: contain; margin: 0 auto; display: block;">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 20px; justify-content: center;">
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Navigation</span>
+            <span class="value">Hamburger menu with all dropdowns accessible</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Category Pills</span>
+            <span class="value">Wrap to 2 rows, remain tappable on mobile</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green">&#10003;</div>
+          <div class="metric-text">
+            <span class="label">Card Layout</span>
+            <span class="value">Single-column stack, full content readable</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon amber">!</div>
+          <div class="metric-text">
+            <span class="label">Cookie Banner</span>
+            <span class="value">Overlaps content on initial load — z-index issue</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 11: SEO Issues -->
+  <div class="slide slide--section" data-index="10">
+    <div class="section-number">04</div>
+    <h2>Critical SEO Gaps</h2>
+    <div class="section-sub">The content is strong but search engines can't see it properly yet</div>
+  </div>
+
+  <div class="slide slide--list" data-index="11">
+    <h3>Issues & Quick Wins</h3>
+    <div class="list-grid">
+      <div class="list-item">
+        <div class="num">1</div>
+        <div class="item-text">
+          <div class="item-title">Generic Page Titles</div>
+          <div class="item-desc">Every page shows "Cash-Pay Health Directory | Compare Prices, Find Providers". Each page needs a unique title with the VitalityScout brand.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">2</div>
+        <div class="item-text">
+          <div class="item-title">No Structured Data</div>
+          <div class="item-desc">Missing Schema.org markup for FAQs, medical providers, and local businesses. Huge SEO opportunity for rich results.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">3</div>
+        <div class="item-text">
+          <div class="item-title">No Search Functionality</div>
+          <div class="item-desc">A directory without search is limiting. Add a search bar in the hero for providers, services, and destinations.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">4</div>
+        <div class="item-text">
+          <div class="item-title">GitHub Link in Footer</div>
+          <div class="item-desc">Exposes the open-source nature. Remove or move to a small footnote to maintain authority perception.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">5</div>
+        <div class="item-text">
+          <div class="item-title">No Analytics Installed</div>
+          <div class="item-desc">Can't measure traffic, user behavior, or conversion. Set up GA4 + Search Console immediately.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="num">6</div>
+        <div class="item-text">
+          <div class="item-title">No Monetization Active</div>
+          <div class="item-desc">No affiliate links, no ads, no premium listings. The comparison pages are ready for affiliate CTAs today.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 12: Summary -->
+  <div class="slide slide--title" data-index="12">
+    <div class="overline">Summary</div>
+    <h1>Fix the <span class="highlight">Titles</span>.</h1>
+    <div class="subtitle">The content is genuinely excellent — real prices, honest comparisons, editorial voice. But search engines can't see it. Fix page titles, add structured data, install analytics. Then let SEO compound while you publish more guides.</div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button id="prev">&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <button id="next">&#8594;</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+  const dotsEl = document.getElementById('dots');
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(i);
+    dotsEl.appendChild(dot);
+  });
+  function goTo(n) {
+    if (n < 0 || n >= slides.length) return;
+    slides[current].classList.remove('active');
+    slides[current].classList.add('exit');
+    setTimeout(() => slides[current === n ? current : (current)].classList.remove('exit'), 500);
+    current = n;
+    slides[current].classList.add('active');
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+  document.getElementById('prev').onclick = () => goTo(current - 1);
+  document.getElementById('next').onclick = () => goTo(current + 1);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+  });
+</script>
+</body>
+</html>

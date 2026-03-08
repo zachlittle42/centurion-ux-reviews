@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centurion — UX Reviews</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0f1a; color: #f1f5f9; font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 24px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: 48px; margin-bottom: 12px; text-align: center; }
+  p { color: #94a3b8; font-size: 18px; margin-bottom: 48px; text-align: center; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 900px; width: 100%; }
+  a.card { background: #111827; border: 1px solid #1e2a45; border-radius: 16px; padding: 32px; text-decoration: none; color: #f1f5f9; transition: border-color 0.2s, transform 0.2s; }
+  a.card:hover { border-color: #3b82f6; transform: translateY(-2px); }
+  .card .label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #3b82f6; margin-bottom: 12px; }
+  .card h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .card .desc { font-size: 14px; color: #94a3b8; line-height: 1.5; margin-bottom: 16px; }
+  .card .score { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 800; color: #3b82f6; }
+  .card .score span { font-size: 16px; color: #64748b; font-family: 'Inter', sans-serif; font-weight: 400; }
+  .footer { margin-top: 48px; font-size: 13px; color: #64748b; }
+</style>
+</head>
+<body>
+  <h1>UX Reviews</h1>
+  <p>March 2026 — Centurion Business Lines</p>
+  <div class="cards">
+    <a class="card" href="centurion-coach-ux-review.html">
+      <div class="label">29 Slides</div>
+      <h2>Centurion Coach</h2>
+      <div class="desc">Full product review — marketing site, patient app, clinic dashboard, mobile experience.</div>
+      <div class="score">8.5 <span>/ 10</span></div>
+    </a>
+    <a class="card" href="vitalityscout-ux-review.html">
+      <div class="label">13 Slides</div>
+      <h2>VitalityScout</h2>
+      <div class="desc">Cash-pay health directory — content architecture, provider listings, SEO gaps.</div>
+      <div class="score">8.5 <span>/ 10</span></div>
+    </a>
+    <a class="card" href="centurionai-ux-review.html">
+      <div class="label">13 Slides</div>
+      <h2>CenturionAI</h2>
+      <div class="desc">AI consulting site — service ladder, interactive mockups, credibility gaps.</div>
+      <div class="score">8.0 <span>/ 10</span></div>
+    </a>
+  </div>
+  <div class="footer">Centurion Health — Internal UX Reviews</div>
+</body>
+</html>
