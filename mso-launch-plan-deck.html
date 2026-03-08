@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National MSO Launch Plan — Centurion Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #FFFFFF;
+    --black: #000000;
+    --accent: #00BCD4;
+    --accent-dark: #0097A7;
+    --accent-light: #E0F7FA;
+    --gray: #F5F5F5;
+    --gray-mid: #E0E0E0;
+    --gray-dark: #757575;
+    --text: #111111;
+    --text-light: #555555;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #1a1a1a;
+    overflow: hidden;
+  }
+
+  /* ── DECK WRAPPER ── */
+  #deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── SLIDES ── */
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    padding: 48px 60px;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    pointer-events: none;
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+  }
+
+  .slide.exit-left {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  /* ── SLIDE VARIANTS ── */
+  .slide-title {
+    background: var(--black);
+    color: var(--white);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .slide-closing {
+    background: var(--black);
+    color: var(--white);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .slide-accent {
+    background: var(--accent);
+    color: var(--white);
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .slide-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .slide-title .slide-eyebrow,
+  .slide-closing .slide-eyebrow {
+    color: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: clamp(22px, 3.5vw, 36px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  p { color: var(--text-light); line-height: 1.6; }
+
+  .accent { color: var(--accent); }
+
+  .big-num {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    font-size: clamp(14px, 2vw, 18px);
+    font-weight: 400;
+    color: var(--gray-dark);
+    margin-top: 6px;
+  }
+
+  /* ── SLIDE HEADER ── */
+  .slide-header {
+    margin-bottom: 32px;
+    flex-shrink: 0;
+  }
+
+  .phase-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  /* ── BULLET LIST ── */
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bullet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  .bullet-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .bullet-list li strong { color: var(--text); font-weight: 600; }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .card-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .card-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .card-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: var(--gray);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--gray-mid);
+  }
+
+  .card.accent-border {
+    border-left: 4px solid var(--accent);
+  }
+
+  .card-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-dark);
+    margin-bottom: 6px;
+  }
+
+  .card-value {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  /* ── STAT BOX ── */
+  .stat-box {
+    background: var(--black);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stat-box .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .stat-box .stat-num {
+    font-size: clamp(24px, 3.5vw, 40px);
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-box .stat-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 2px;
+  }
+
+  /* ── TWO COLUMN ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  /* ── STRUCTURE BOXES ── */
+  .structure-wrap {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .structure-box {
+    background: var(--gray);
+    border-radius: 14px;
+    padding: 24px;
+    border: 2px solid var(--gray-mid);
+  }
+
+  .structure-box.mso { border-color: var(--accent); }
+  .structure-box.pc { border-color: var(--black); }
+
+  .structure-box h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  .structure-box.mso h3 { color: var(--accent-dark); }
+
+  .connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .connector-line {
+    width: 2px;
+    height: 60px;
+    background: var(--gray-mid);
+  }
+
+  .connector-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gray-dark);
+    text-align: center;
+    line-height: 1.4;
+    writing-mode: horizontal-tb;
+  }
+
+  .connector-arrow {
+    font-size: 20px;
+    color: var(--accent);
+    transform: rotate(90deg);
+  }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .badge-build { background: var(--accent-light); color: var(--accent-dark); }
+  .badge-buy { background: #FFF3E0; color: #E65100; }
+
+  /* ── COST ROW ── */
+  .cost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--gray);
+    border-radius: 8px;
+    gap: 12px;
+  }
+
+  .cost-row.total {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .cost-row.total .cost-label { color: rgba(255,255,255,0.7); }
+  .cost-row.total .cost-val { color: var(--accent); font-size: 18px; }
+
+  .cost-label { font-size: 14px; color: var(--text-light); }
+  .cost-val { font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    position: relative;
+  }
+
+  .timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 32px;
+    width: 2px;
+    bottom: 0;
+    background: var(--gray-mid);
+  }
+
+  .timeline-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--white);
+    z-index: 1;
+  }
+
+  .timeline-content h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .timeline-content p {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  /* ── WARNING BOX ── */
+  .warning-box {
+    background: #FFF3E0;
+    border: 2px solid #FFB74D;
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 16px;
+  }
+
+  .warning-icon { font-size: 20px; flex-shrink: 0; }
+
+  .warning-text { font-size: 14px; color: #5D4037; line-height: 1.5; }
+  .warning-text strong { color: #BF360C; }
+
+  /* ── NEVER LIST ── */
+  .never-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: #FFF3E0;
+    border-radius: 10px;
+    border-left: 4px solid #FF7043;
+  }
+
+  .never-icon { font-size: 18px; flex-shrink: 0; }
+
+  .never-text { font-size: 15px; color: #5D4037; font-weight: 500; }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gray-mid);
+  }
+
+  .compare-header {
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .compare-header.accent-bg { background: var(--accent); color: var(--white); }
+
+  .compare-cell {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text-light);
+    border-bottom: 1px solid var(--gray-mid);
+    background: var(--white);
+  }
+
+  .compare-cell.highlight { background: var(--accent-light); color: var(--accent-dark); font-weight: 600; }
+
+  /* ── ECONOMICS ── */
+  .econ-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--gray-mid);
+    font-size: 15px;
+  }
+
+  .econ-row.minus { color: #C62828; }
+  .econ-row.total-row {
+    background: var(--black);
+    color: var(--white);
+    border-radius: 8px;
+    margin-top: 4px;
+    border: none;
+  }
+
+  .econ-row.total-row .econ-val { color: var(--accent); font-size: 18px; font-weight: 900; }
+
+  .econ-label { font-weight: 500; }
+  .econ-val { font-weight: 700; }
+
+  /* ── SCALE CARD ── */
+  .scale-card {
+    background: var(--black);
+    border-radius: 16px;
+    padding: 22px 20px;
+    color: var(--white);
+    border-top: 4px solid var(--accent);
+  }
+
+  .scale-card .sc-patients {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .scale-card .sc-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .scale-card .sc-row:last-child { border: none; }
+  .scale-card .sc-row .sc-label { color: rgba(255,255,255,0.55); }
+  .scale-card .sc-row .sc-val { color: var(--white); font-weight: 600; }
+  .scale-card .sc-row.arr .sc-val { color: var(--accent); }
+
+  /* ── NAV ── */
+  #nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 52px;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 100;
+  }
+
+  .nav-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .nav-btn:hover { background: var(--accent); border-color: var(--accent); }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-btn:disabled:hover { background: none; border-color: rgba(255,255,255,0.2); }
+
+  #dots {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 60vw;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .dot.active {
+    background: var(--accent);
+    transform: scale(1.3);
+  }
+
+  #slide-counter {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+    min-width: 48px;
+    text-align: right;
+  }
+
+  /* ── PRODUCT CARD ── */
+  .product-card {
+    background: var(--gray);
+    border-radius: 14px;
+    padding: 22px;
+    border: 1px solid var(--gray-mid);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .product-card.featured { border-color: var(--accent); }
+  .product-card.future { opacity: 0.7; border-style: dashed; }
+
+  .product-price {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--accent);
+  }
+
+  .product-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .product-meta span {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  .product-margin {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-top: 4px;
+  }
+
+  /* ── MARKET STAT ── */
+  .market-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--gray);
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+  }
+
+  .market-stat-num { font-size: 24px; font-weight: 900; color: var(--accent); white-space: nowrap; }
+  .market-stat-desc { font-size: 14px; color: var(--text-light); line-height: 1.4; }
+
+  /* ── CLOSING SLIDE ── */
+  .closing-quote {
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .closing-bold {
+    font-size: clamp(18px, 2.8vw, 26px);
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .closing-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    margin: 28px auto;
+  }
+
+  .closing-brand {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.01em;
+  }
+
+  .closing-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ── PHASE SUMMARY STACK ── */
+  .phase-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--gray);
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+  }
+
+  .phase-row-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .phase-row-timing { font-size: 12px; color: var(--gray-dark); margin-top: 2px; }
+  .phase-row-cost { font-size: 16px; font-weight: 800; color: var(--accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .slide { padding: 28px 20px 70px; }
+
+    .card-grid.cols-2,
+    .card-grid.cols-3,
+    .card-grid.cols-4,
+    .three-col,
+    .two-col { grid-template-columns: 1fr; }
+
+    .structure-wrap { grid-template-columns: 1fr; }
+    .connector { flex-direction: row; }
+    .connector-line { width: 40px; height: 2px; }
+
+    .compare-grid { grid-template-columns: 1fr; }
+
+    h1 { font-size: 32px; }
+    h2 { font-size: 22px; }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    html, body { overflow: visible; background: white; }
+    #deck { height: auto; overflow: visible; }
+    #nav { display: none; }
+
+    .slide {
+      position: relative;
+      opacity: 1 !important;
+      transform: none !important;
+      pointer-events: all !important;
+      page-break-after: always;
+      height: 100vh;
+      overflow: hidden;
+    }
+  }
+
+  /* section label strip */
+  .section-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .section-strip-line {
+    flex: 1;
+    height: 2px;
+    background: var(--gray-mid);
+  }
+
+  .section-strip-text {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- ── SLIDE 1: TITLE ── -->
+  <div class="slide slide-title active" data-index="0">
+    <div style="max-width:680px;">
+      <div class="slide-eyebrow">Centurion Health · Confidential</div>
+      <h1 style="color:#fff; margin: 16px 0 12px;">National MSO<br>Launch Plan</h1>
+      <p style="font-size:clamp(18px,3vw,28px); font-weight:300; color:var(--accent); margin-bottom:40px;">GLP-1s, Peptides &amp; Beyond</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <span style="background:rgba(255,255,255,0.1); border-radius:20px; padding:6px 18px; font-size:13px; color:rgba(255,255,255,0.6);">26 Slides</span>
+        <span style="background:rgba(0,188,212,0.2); border-radius:20px; padding:6px 18px; font-size:13px; color:var(--accent);">$32–66K to Launch</span>
+        <span style="background:rgba(255,255,255,0.1); border-radius:20px; padding:6px 18px; font-size:13px; color:rgba(255,255,255,0.6);">10–12 Weeks to First Patient</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 2: WHAT IS AN MSO ── -->
+  <div class="slide" data-index="1">
+    <div class="slide-header">
+      <div class="slide-eyebrow">The Model</div>
+      <h2>What is an MSO?</h2>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; max-width:720px;">
+      <div class="card accent-border">
+        <h3>Management Services Organization</h3>
+        <p>The <strong>business side</strong> of healthcare. You own the technology, marketing, billing, and operations.</p>
+      </div>
+      <ul class="bullet-list">
+        <li>You own the <strong>technology platform, marketing, billing, and operations</strong></li>
+        <li>A physician-owned <strong>Professional Corporation (PC)</strong> handles all clinical care</li>
+        <li>You <strong>never make clinical decisions</strong> — you run everything else</li>
+        <li>Most states prohibit non-physicians from owning medical practices — the MSO structure <strong>lets you build the business</strong> while doctors practice medicine</li>
+      </ul>
+      <div style="background:var(--accent-light); border-radius:10px; padding:16px 18px; margin-top:8px;">
+        <p style="font-size:15px; color:var(--accent-dark); font-weight:500;">
+          💡 This is how <strong>Hims, Ro, Mochi, and every major telehealth company</strong> is structured.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 3: THE STRUCTURE ── -->
+  <div class="slide" data-index="2">
+    <div class="slide-header">
+      <div class="slide-eyebrow">The Model</div>
+      <h2>The Structure</h2>
+    </div>
+    <div class="structure-wrap" style="margin-bottom:20px;">
+      <div class="structure-box mso">
+        <h3>🏢 MSO (You Own)</h3>
+        <ul class="bullet-list" style="font-size:13px;">
+          <li>Technology platform</li>
+          <li>Marketing &amp; sales</li>
+          <li>Billing &amp; payments</li>
+          <li>Customer support</li>
+          <li>Pharmacy relationships</li>
+          <li>Operations &amp; logistics</li>
+        </ul>
+      </div>
+      <div class="connector">
+        <div style="text-align:center;">
+          <div style="font-size:11px; font-weight:700; color:var(--accent-dark); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;">MSA</div>
+          <div style="font-size:22px;">⟷</div>
+          <div style="font-size:11px; color:var(--gray-dark); margin-top:6px; text-align:center; line-height:1.4;">Management<br>Services<br>Agreement</div>
+        </div>
+      </div>
+      <div class="structure-box pc">
+        <h3>🩺 PC (Physician Owns)</h3>
+        <ul class="bullet-list" style="font-size:13px;">
+          <li>Licensed physicians</li>
+          <li>Medical decision-making</li>
+          <li>Prescriptions</li>
+          <li>Clinical oversight</li>
+          <li>Treatment protocols</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-grid cols-2">
+      <div class="card" style="background:var(--accent); color:#fff; text-align:center;">
+        <div class="card-label" style="color:rgba(255,255,255,0.7);">MSO Revenue Split</div>
+        <div style="font-size:32px; font-weight:900;">70–85%</div>
+      </div>
+      <div class="card" style="background:var(--black); color:#fff; text-align:center;">
+        <div class="card-label" style="color:rgba(255,255,255,0.5);">PC Revenue Split</div>
+        <div style="font-size:32px; font-weight:900; color:var(--accent);">15–30%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 4: WHAT WE'RE SELLING ── -->
+  <div class="slide" data-index="3">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Products</div>
+      <h2>What We're Selling</h2>
+    </div>
+    <div class="three-col">
+      <div class="product-card featured">
+        <div class="slide-eyebrow" style="color:var(--accent-dark);">Product 1</div>
+        <h3>Compounded GLP-1s</h3>
+        <p style="font-size:13px; color:var(--text-light);">Semaglutide, tirzepatide — Weight loss medications</p>
+        <div class="product-price">$199–349<span style="font-size:14px; font-weight:400;">/mo</span></div>
+        <div class="product-meta">
+          <span>Our cost: <strong>$30–80/mo</strong></span>
+        </div>
+        <span class="product-margin">Margin: 65–80%</span>
+      </div>
+      <div class="product-card featured">
+        <div class="slide-eyebrow" style="color:var(--accent-dark);">Product 2</div>
+        <h3>Peptides</h3>
+        <p style="font-size:13px; color:var(--text-light);">BPC-157, TB-500, AOD-9604 — Recovery, healing, body composition</p>
+        <div class="product-price">$99–249<span style="font-size:14px; font-weight:400;">/mo</span></div>
+        <div class="product-meta">
+          <span>Our cost: <strong>$15–40/mo</strong></span>
+        </div>
+        <span class="product-margin">Margin: 70–85%</span>
+      </div>
+      <div class="product-card future">
+        <div class="slide-eyebrow" style="color:var(--gray-dark);">Phase 2 Future</div>
+        <h3>Hormone Therapy</h3>
+        <p style="font-size:13px; color:var(--text-light);">TRT, estrogen — More complex, Schedule III controlled substance</p>
+        <div class="product-price" style="color:var(--gray-dark);">$149–299<span style="font-size:14px; font-weight:400;">/mo</span></div>
+        <div style="font-size:12px; color:var(--gray-dark); margin-top:6px;">Add after 500+ GLP-1/peptide patients</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 5: MARKET OPPORTUNITY ── -->
+  <div class="slide" data-index="4">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Market</div>
+      <h2>Market Opportunity</h2>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; max-width:760px;">
+      <div class="market-stat">
+        <div class="market-stat-num">$50B+</div>
+        <div class="market-stat-desc">GLP-1 market projected by 2030</div>
+      </div>
+      <div class="market-stat">
+        <div class="market-stat-num">42%</div>
+        <div class="market-stat-desc">of US adults are obese (CDC) — a massive addressable population</div>
+      </div>
+      <div class="market-stat" style="border-color:var(--black);">
+        <div class="market-stat-num" style="color:var(--text-light); font-size:16px; text-decoration:line-through;">$1,000–1,500</div>
+        <div class="market-stat-desc">Brand Ozempic/Wegovy per month — we offer compounded for <strong style="color:var(--accent);">$199–349/mo (70–80% cheaper)</strong></div>
+      </div>
+      <div class="card accent-border" style="margin-top:4px;">
+        <h3>🧪 Peptide Tailwind</h3>
+        <p style="font-size:14px;">14 peptides recently reclassified to Category 1 — 503A pharmacies can compound again. Cash-pay telehealth is the fastest-growing segment in healthcare.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 6: PHASE 0 ── -->
+  <div class="slide" data-index="5">
+    <div class="slide-header">
+      <div class="phase-tag">⚖️ Phase 0</div>
+      <h2>Legal Foundation</h2>
+    </div>
+    <div class="card-grid cols-2">
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="cost-row"><span class="cost-label">MSO entity — Delaware LLC</span><span class="cost-val">$500</span></div>
+        <div class="cost-row"><span class="cost-label">PC entity — FL or TX</span><span class="cost-val">$1,000–1,500</span></div>
+        <div class="cost-row"><span class="cost-label">Management Services Agreement</span><span class="cost-val">$5,000–8,000</span></div>
+        <div class="cost-row"><span class="cost-label">Physician contractor agreements</span><span class="cost-val">$2,000–3,000</span></div>
+        <div class="cost-row"><span class="cost-label">Patient + telehealth consent forms</span><span class="cost-val">$1,500–2,500</span></div>
+        <div class="cost-row"><span class="cost-label">ToS + Privacy Policy (HIPAA)</span><span class="cost-val">$2,000–3,000</span></div>
+        <div class="cost-row"><span class="cost-label">Pharmacy services agreement</span><span class="cost-val">$1,500–2,500</span></div>
+        <div class="cost-row"><span class="cost-label">Anti-Kickback / Stark review</span><span class="cost-val">$2,000–3,000</span></div>
+        <div class="cost-row total"><span class="cost-label">Total — Weeks 1–6</span><span class="cost-val">$15–25K</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card" style="background:var(--black); color:#fff;">
+          <div class="card-label" style="color:rgba(255,255,255,0.5);">Timeline</div>
+          <div style="font-size:22px; font-weight:800; color:var(--accent);">Weeks 1–6</div>
+        </div>
+        <div class="warning-box">
+          <div class="warning-icon">⚠️</div>
+          <div class="warning-text">Must use a <strong>healthcare-specialized attorney</strong>. Typical rate: $350–500/hr. Do not DIY the MSA.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 7: PHASE 1 PLATFORM BUILD ── -->
+  <div class="slide" data-index="6">
+    <div class="slide-header">
+      <div class="phase-tag">💻 Phase 1</div>
+      <h2>Platform Build</h2>
+    </div>
+    <div class="three-col">
+      <div class="card accent-border">
+        <h3>👤 Patient-Facing</h3>
+        <ul class="bullet-list" style="font-size:13px; margin-top:8px;">
+          <li>Marketing site + onboarding</li>
+          <li>Medical intake questionnaire</li>
+          <li>Subscription selection + Stripe</li>
+          <li>Patient portal (progress, Rx)</li>
+          <li>Telehealth video scheduling</li>
+        </ul>
+      </div>
+      <div class="card accent-border">
+        <h3>🩺 Provider-Facing</h3>
+        <ul class="bullet-list" style="font-size:13px; margin-top:8px;">
+          <li>Physician dashboard</li>
+          <li>Clinical protocol reference</li>
+          <li>E-prescribing integration</li>
+          <li>Visit documentation</li>
+        </ul>
+      </div>
+      <div class="card accent-border">
+        <h3>⚙️ Operations</h3>
+        <ul class="bullet-list" style="font-size:13px; margin-top:8px;">
+          <li>Admin dashboard</li>
+          <li>Pharmacy order pipeline</li>
+          <li>Billing reconciliation</li>
+          <li>Reporting</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:16px;">
+      <div class="card" style="background:var(--black); color:#fff;">
+        <div class="card-label" style="color:rgba(255,255,255,0.5);">Upfront Build Cost</div>
+        <div style="font-size:24px; font-weight:900; color:var(--accent);">$5–15K</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.5); margin-top:4px;">Weeks 3–10, parallel with Phase 0</div>
+      </div>
+      <div class="card" style="background:var(--black); color:#fff;">
+        <div class="card-label" style="color:rgba(255,255,255,0.5);">Monthly Infrastructure</div>
+        <div style="font-size:24px; font-weight:900; color:var(--accent);">$670–1,650/mo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 8: INFRASTRUCTURE COSTS ── -->
+  <div class="slide" data-index="7">
+    <div class="slide-header">
+      <div class="phase-tag">💻 Phase 1</div>
+      <h2>Platform Infrastructure Costs</h2>
+    </div>
+    <div class="card-grid cols-2">
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="cost-row"><span class="cost-label">HIPAA hosting (AWS/GCP + BAA)</span><span class="cost-val">$200–500/mo</span></div>
+        <div class="cost-row"><span class="cost-label">Telehealth video (Doxy.me / Twilio)</span><span class="cost-val">$50–200/mo</span></div>
+        <div class="cost-row"><span class="cost-label">E-prescribing (DoseSpot)</span><span class="cost-val">$200–400/mo</span></div>
+        <div class="cost-row"><span class="cost-label">Stripe processing</span><span class="cost-val">2.9% + $0.30</span></div>
+        <div class="cost-row"><span class="cost-label">Email/SMS (Twilio + SendGrid)</span><span class="cost-val">$50–100/mo</span></div>
+        <div class="cost-row"><span class="cost-label">Monitoring + other</span><span class="cost-val">$70–150/mo</span></div>
+        <div class="cost-row total"><span class="cost-label">Total Monthly</span><span class="cost-val">$670–1,650/mo</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-dark); margin-bottom:4px;">One-Time Setup</div>
+        <div class="cost-row"><span class="cost-label">HIPAA compliance program setup</span><span class="cost-val">$2,000–5,000</span></div>
+        <div class="cost-row"><span class="cost-label">E-prescribing integration setup</span><span class="cost-val">$500–1,000</span></div>
+        <div style="background:var(--accent-light); border-radius:10px; padding:14px 16px; margin-top:8px;">
+          <p style="font-size:13px; color:var(--accent-dark); line-height:1.5;"><strong>Key:</strong> All vendors with PHI access require a signed Business Associate Agreement (BAA).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 9: BUILD VS BUY ── -->
+  <div class="slide" data-index="8">
+    <div class="slide-header">
+      <div class="phase-tag">💻 Phase 1</div>
+      <h2>Build vs. Buy Decisions</h2>
+    </div>
+    <div class="card-grid cols-2" style="max-width:760px;">
+      <div class="card accent-border">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="margin:0;">Patient Portal</h3>
+          <span class="badge badge-build">BUILD</span>
+        </div>
+        <p style="font-size:13px;">This IS Centurion Coach — your core IP and competitive moat.</p>
+      </div>
+      <div class="card accent-border">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="margin:0;">Telehealth Video</h3>
+          <span class="badge badge-buy">BUY</span>
+        </div>
+        <p style="font-size:13px;">Doxy.me or Twilio — don't reinvent compliant video.</p>
+      </div>
+      <div class="card accent-border">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="margin:0;">E-Prescribing</h3>
+          <span class="badge badge-buy">BUY</span>
+        </div>
+        <p style="font-size:13px;">DoseSpot — regulated software, not worth building.</p>
+      </div>
+      <div class="card accent-border">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="margin:0;">EHR / Charting</h3>
+          <span class="badge badge-build">BUILD</span>
+        </div>
+        <p style="font-size:13px;">Build simple now, migrate to full EHR at scale.</p>
+      </div>
+      <div class="card accent-border">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="margin:0;">Payment / Billing</h3>
+          <span class="badge badge-buy">BUY</span>
+        </div>
+        <p style="font-size:13px;">Stripe subscriptions — battle-tested, compliant.</p>
+      </div>
+      <div class="card accent-border">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="margin:0;">Pharmacy Integration</h3>
+          <span class="badge badge-build">BUILD</span>
+        </div>
+        <p style="font-size:13px;">Custom API to pharmacy partners — your workflow advantage.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 10: PHASE 2 CLINICAL ── -->
+  <div class="slide" data-index="9">
+    <div class="slide-header">
+      <div class="phase-tag">🩺 Phase 2</div>
+      <h2>Clinical Setup</h2>
+    </div>
+    <div class="two-col">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card accent-border">
+          <h3>Medical Director Requirements</h3>
+          <ul class="bullet-list" style="font-size:13px; margin-top:8px;">
+            <li>Owns the PC entity (legal requirement)</li>
+            <li>Sets clinical protocols</li>
+            <li>Supervises contracted physicians</li>
+            <li>Comp: <strong>$5,000–10,000/mo</strong> or 15–25% of PC revenue</li>
+          </ul>
+        </div>
+        <div class="card accent-border">
+          <h3>Clinical Protocols Needed</h3>
+          <ul class="bullet-list" style="font-size:13px; margin-top:8px;">
+            <li>GLP-1 prescribing (eligibility, dosing, titration): <strong>$1–2K</strong></li>
+            <li>Peptide prescribing (indications, dosing): <strong>$1–2K</strong></li>
+            <li>Patient screening criteria: <strong>included</strong></li>
+            <li>Adverse event protocol: <strong>$500–1K</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card" style="background:var(--black); color:#fff;">
+          <div class="card-label" style="color:rgba(255,255,255,0.5);">Timeline</div>
+          <div style="font-size:22px; font-weight:800; color:var(--accent);">Weeks 4–8</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.5); margin-top:4px;">Cost: $3–8K</div>
+        </div>
+        <div class="card accent-border">
+          <h3>Insurance</h3>
+          <ul class="bullet-list" style="font-size:13px; margin-top:8px;">
+            <li>PC malpractice: <strong>$5,000–15,000/yr</strong></li>
+            <li>MSO general liability + E&amp;O: <strong>$2,000–5,000/yr</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 11: PHASE 3 PHARMACY ── -->
+  <div class="slide" data-index="10">
+    <div class="slide-header">
+      <div class="phase-tag">💊 Phase 3</div>
+      <h2>Pharmacy Partnerships</h2>
+    </div>
+    <div class="two-col" style="margin-bottom:18px;">
+      <div class="card accent-border">
+        <h3>503A — Patient-Specific</h3>
+        <ul class="bullet-list" style="font-size:13px; margin-top:8px;">
+          <li>Compounds per individual prescription</li>
+          <li>Smaller, relationship-driven operations</li>
+          <li>Ships to patients in most states</li>
+          <li><strong>Good for launch</strong></li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:var(--black); border-width:2px;">
+        <h3>503B — Bulk / Outsourcing</h3>
+        <ul class="bullet-list" style="font-size:13px; margin-top:8px;">
+          <li>Produces large batches</li>
+          <li>FDA-registered, higher standards</li>
+          <li>Can produce pre-filled pens</li>
+          <li><strong>Good for scale (Phase 2)</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-dark); margin-bottom:10px;">Medication COGS vs. Patient Price</div>
+    <div class="card-grid cols-3">
+      <div class="cost-row"><span class="cost-label">Semaglutide</span><span class="cost-val" style="font-size:12px;"><span style="color:var(--gray-dark);">$30–60</span> → $199–299</span></div>
+      <div class="cost-row"><span class="cost-label">Tirzepatide</span><span class="cost-val" style="font-size:12px;"><span style="color:var(--gray-dark);">$40–80</span> → $249–349</span></div>
+      <div class="cost-row"><span class="cost-label">BPC-157</span><span class="cost-val" style="font-size:12px;"><span style="color:var(--gray-dark);">$15–25</span> → $99–149</span></div>
+      <div class="cost-row"><span class="cost-label">TB-500</span><span class="cost-val" style="font-size:12px;"><span style="color:var(--gray-dark);">$15–30</span> → $99–149</span></div>
+      <div class="cost-row"><span class="cost-label">Peptide Stacks</span><span class="cost-val" style="font-size:12px;"><span style="color:var(--gray-dark);">$35–70</span> → $149–249</span></div>
+      <div class="cost-row"><span class="cost-label">Shipping / Cold Chain</span><span class="cost-val" style="font-size:12px; color:var(--gray-dark);">$8–15/order</span></div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 12: PHASE 4 LICENSING ── -->
+  <div class="slide" data-index="11">
+    <div class="slide-header">
+      <div class="phase-tag">📋 Phase 4</div>
+      <h2>Physician Licensing</h2>
+    </div>
+    <div class="two-col">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="card accent-border">
+          <h3>IMLC Strategy — 19 States in 4–6 Weeks</h3>
+          <ul class="bullet-list" style="font-size:13px; margin-top:10px;">
+            <li>SPL state (FL or TX) — likely already licensed: <strong>$0</strong></li>
+            <li>IMLC application: <strong>$700 one-time</strong></li>
+            <li>18 priority state fees: <strong>~$6,000</strong></li>
+            <li>Total for 19 states: <strong>~$6,700</strong></li>
+          </ul>
+        </div>
+        <div style="background:#FFF3E0; border-radius:10px; padding:14px 16px;">
+          <p style="font-size:13px; color:#5D4037;"><strong>Traditional approach:</strong> 19 states individually = $15–38K + <strong>3–6 months EACH</strong></p>
+        </div>
+        <div class="card" style="background:var(--black); color:#fff;">
+          <div class="card-label" style="color:rgba(255,255,255,0.5);">IMLC Member States</div>
+          <div style="font-size:22px; font-weight:900; color:var(--accent);">42 + DC + Guam</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.5); margin-top:4px;">Notable exclusions: CA, NY, NJ, MA (4–6 months each individually)</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card" style="background:var(--black); color:#fff;">
+          <div class="card-label" style="color:rgba(255,255,255,0.5);">Timeline</div>
+          <div style="font-size:22px; font-weight:800; color:var(--accent);">Weeks 4–12</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.5); margin-top:4px;">Cost: $8–15K total</div>
+        </div>
+        <div class="card accent-border">
+          <h3>IMLC Advantage</h3>
+          <p style="font-size:13px; margin-top:6px;">Each new physician added later: $700 IMLC + $3–5K state fees = licensed in <strong>20+ states in 6 weeks</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 13: STATE EXPANSION ── -->
+  <div class="slide" data-index="12">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Expansion</div>
+      <h2>State Expansion Roadmap</h2>
+    </div>
+    <div class="timeline" style="max-width:680px;">
+      <div class="timeline-item">
+        <div class="timeline-dot">1</div>
+        <div class="timeline-content">
+          <h4>Month 1–3 — Launch States</h4>
+          <p>Florida, Texas, Arizona — <strong>3 states</strong></p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">2</div>
+        <div class="timeline-content">
+          <h4>Month 4 — Batch 2</h4>
+          <p>+OH, CO, GA, TN, UT, IN — <strong>9 states total</strong></p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">3</div>
+        <div class="timeline-content">
+          <h4>Month 5–6 — Batch 3</h4>
+          <p>+10 more IMLC states — <strong>19 states total</strong></p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">4</div>
+        <div class="timeline-content">
+          <h4>Month 7–9 — Batch 4</h4>
+          <p>+Remaining IMLC states — <strong>42 states</strong></p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">✓</div>
+        <div class="timeline-content">
+          <h4>Month 10–12 — Full Coverage</h4>
+          <p>+CA, NY, NJ, MA individual apps — <strong>50 states</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:16px;">
+      <div class="card" style="background:var(--black); color:#fff;">
+        <div class="card-label" style="color:rgba(255,255,255,0.5);">Full 50-State Coverage</div>
+        <div style="font-size:22px; font-weight:900; color:var(--accent);">9–12 months</div>
+      </div>
+      <div class="card" style="background:var(--black); color:#fff;">
+        <div class="card-label" style="color:rgba(255,255,255,0.5);">Total Licensing Cost</div>
+        <div style="font-size:22px; font-weight:900; color:var(--accent);">~$20–25K</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 14: HIPAA ── -->
+  <div class="slide" data-index="13">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Compliance</div>
+      <h2>HIPAA &amp; Compliance</h2>
+    </div>
+    <div class="two-col">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <h3 style="margin-bottom:4px;">Must-Haves</h3>
+        <div class="cost-row"><span class="cost-label">HIPAA Security Risk Assessment</span><span class="cost-val">$2–5K/yr</span></div>
+        <div class="cost-row"><span class="cost-label">BAAs with ALL vendors</span><span class="cost-val">Required</span></div>
+        <div class="cost-row"><span class="cost-label">HIPAA training — all team members</span><span class="cost-val">$200–500/yr</span></div>
+        <div class="cost-row"><span class="cost-label">Breach notification procedures</span><span class="cost-val">Required</span></div>
+        <div class="cost-row"><span class="cost-label">State telehealth registrations</span><span class="cost-val">$0–500/state</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card" style="background:var(--accent); color:#fff;">
+          <h3 style="color:#fff; margin-bottom:8px;">🔑 Key Federal Update</h3>
+          <p style="font-size:13px; color:rgba(255,255,255,0.9); line-height:1.6;">DEA/HHS telehealth prescribing flexibilities <strong>extended through Dec 31, 2026</strong>.</p>
+        </div>
+        <div class="card accent-border">
+          <h3>Not Controlled Substances</h3>
+          <p style="font-size:13px; margin-top:6px;">Peptides and GLP-1s are <strong>NOT controlled substances</strong> — standard Rx rules apply. No DEA Schedule concerns at launch.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 15: SOFT LAUNCH ── -->
+  <div class="slide" data-index="14">
+    <div class="slide-header">
+      <div class="phase-tag">🚀 Phase 5</div>
+      <h2>Soft Launch</h2>
+    </div>
+    <div class="two-col">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="card" style="background:var(--black); color:#fff; margin-bottom:4px;">
+          <div class="card-label" style="color:rgba(255,255,255,0.5);">Target — Weeks 10–14</div>
+          <div style="font-size:22px; font-weight:900; color:var(--accent);">First 100 Patients</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.5); margin-top:4px;">FL + TX + AZ</div>
+        </div>
+        <h3 style="margin-top:4px;">Go-to-Market Channels</h3>
+        <div class="cost-row"><span class="cost-label">Google Ads (GLP-1, weight loss)</span><span class="cost-val">$2–5K/mo → 30–80 leads</span></div>
+        <div class="cost-row"><span class="cost-label">Meta Ads (FB/IG lookalikes)</span><span class="cost-val">$1–3K/mo → 20–60 leads</span></div>
+        <div class="cost-row"><span class="cost-label">Organic/social content</span><span class="cost-val">$0 + time</span></div>
+        <div class="cost-row"><span class="cost-label">SEO content</span><span class="cost-val">Long-term play</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card accent-border">
+          <h3>🤝 Partner Referrals</h3>
+          <p style="font-size:13px; margin-top:6px;">If Alex partnership: <strong>50–200 patients immediately</strong> from existing 1,000+ patient base. Bypasses months of paid acquisition.</p>
+        </div>
+        <div class="card accent-border">
+          <h3>Affiliate Program</h3>
+          <p style="font-size:13px; margin-top:6px;"><strong>10–15% of first month</strong> for patient referrals. Compound growth channel.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 16: UNIT ECONOMICS ── -->
+  <div class="slide" data-index="15">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Economics</div>
+      <h2>Unit Economics at 100 Patients</h2>
+    </div>
+    <div class="two-col">
+      <div style="background:var(--gray); border-radius:14px; overflow:hidden;">
+        <div class="econ-row" style="background:var(--accent); color:#fff; padding:16px 16px;">
+          <span class="econ-label" style="font-weight:700;">Revenue (100 × $224/mo avg)</span>
+          <span class="econ-val" style="font-size:20px; color:#fff;">$22,400</span>
+        </div>
+        <div class="econ-row minus"><span class="econ-label">Medication COGS (40%)</span><span class="econ-val">−$8,960</span></div>
+        <div class="econ-row minus"><span class="econ-label">Physician costs</span><span class="econ-val">−$2,000</span></div>
+        <div class="econ-row minus"><span class="econ-label">Infrastructure</span><span class="econ-val">−$1,200</span></div>
+        <div class="econ-row minus"><span class="econ-label">Medical director</span><span class="econ-val">−$5,000</span></div>
+        <div class="econ-row minus"><span class="econ-label">Marketing</span><span class="econ-val">−$3,000</span></div>
+        <div class="econ-row total-row"><span class="econ-label">Net at 100 Patients</span><span class="econ-val">$2,240/mo</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card" style="background:var(--black); color:#fff; text-align:center;">
+          <div class="card-label" style="color:rgba(255,255,255,0.5);">Average Subscription</div>
+          <div style="font-size:36px; font-weight:900; color:var(--accent);">$224/mo</div>
+        </div>
+        <div class="card" style="background:var(--black); color:#fff; text-align:center;">
+          <div class="card-label" style="color:rgba(255,255,255,0.5);">Breakeven Point</div>
+          <div style="font-size:36px; font-weight:900; color:var(--accent);">~80–120</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.5);">patients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 17: PHYSICIAN SCALING ── -->
+  <div class="slide" data-index="16">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Operations</div>
+      <h2>Physician Scaling Model</h2>
+    </div>
+    <div class="two-col">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="card accent-border">
+          <h3>How It Works</h3>
+          <ul class="bullet-list" style="font-size:13px; margin-top:8px;">
+            <li>Medical director sees patients directly at launch (0–500 patients)</li>
+            <li>Additional physicians contracted as 1099 through the PC</li>
+            <li>MSO platform routes patients by state licensing + availability</li>
+            <li>Each new physician: $700 IMLC + $3–5K state fees = <strong>20+ states in 6 weeks</strong></li>
+          </ul>
+        </div>
+        <div class="card accent-border">
+          <h3>Physician Economics</h3>
+          <ul class="bullet-list" style="font-size:13px; margin-top:8px;">
+            <li>Initial consult: <strong>$50–75</strong></li>
+            <li>Follow-up: <strong>$25–40</strong></li>
+            <li>15–20 visits/day = <strong>$600–1,200/day</strong></li>
+            <li>Work from home, set own hours</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <h3 style="margin-bottom:4px;">Physician Headcount by Patient Volume</h3>
+        <div class="cost-row"><span class="cost-label">0–500 patients: 1 physician</span><span class="cost-val">$5–10K/mo</span></div>
+        <div class="cost-row"><span class="cost-label">500–1,500: 2–3 physicians</span><span class="cost-val">$12–25K/mo</span></div>
+        <div class="cost-row"><span class="cost-label">1,500–3,000: 4–6 physicians</span><span class="cost-val">$25–50K/mo</span></div>
+        <div class="cost-row"><span class="cost-label">3,000–5,000: 7–10 physicians</span><span class="cost-val">$50–80K/mo</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 18: REVENUE AT SCALE ── -->
+  <div class="slide" data-index="17">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Economics</div>
+      <h2>Revenue at Scale</h2>
+    </div>
+    <div class="card-grid cols-4">
+      <div class="scale-card">
+        <div class="sc-patients">500</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom:10px;">patients</div>
+        <div class="sc-row"><span class="sc-label">Revenue</span><span class="sc-val">$112K/mo</span></div>
+        <div class="sc-row"><span class="sc-label">Net (20%)</span><span class="sc-val">$22K/mo</span></div>
+        <div class="sc-row arr"><span class="sc-label">ARR</span><span class="sc-val">$1.3M</span></div>
+      </div>
+      <div class="scale-card">
+        <div class="sc-patients">1,000</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom:10px;">patients</div>
+        <div class="sc-row"><span class="sc-label">Revenue</span><span class="sc-val">$224K/mo</span></div>
+        <div class="sc-row"><span class="sc-label">Net (20%)</span><span class="sc-val">$44K/mo</span></div>
+        <div class="sc-row arr"><span class="sc-label">ARR</span><span class="sc-val">$2.7M</span></div>
+      </div>
+      <div class="scale-card">
+        <div class="sc-patients">2,500</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom:10px;">patients</div>
+        <div class="sc-row"><span class="sc-label">Revenue</span><span class="sc-val">$561K/mo</span></div>
+        <div class="sc-row"><span class="sc-label">Net (20%)</span><span class="sc-val">$112K/mo</span></div>
+        <div class="sc-row arr"><span class="sc-label">ARR</span><span class="sc-val">$6.7M</span></div>
+      </div>
+      <div class="scale-card" style="border-color:var(--accent);">
+        <div class="sc-patients">5,000</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom:10px;">patients</div>
+        <div class="sc-row"><span class="sc-label">Revenue</span><span class="sc-val">$1.12M/mo</span></div>
+        <div class="sc-row"><span class="sc-label">Net (20%)</span><span class="sc-val">$224K/mo</span></div>
+        <div class="sc-row arr"><span class="sc-label">ARR</span><span class="sc-val">$13.4M</span></div>
+      </div>
+    </div>
+    <div style="margin-top:20px; background:var(--accent-light); border-radius:10px; padding:14px 18px; text-align:center;">
+      <p style="font-size:15px; color:var(--accent-dark); font-weight:600;">Net margin target: <strong>20%</strong> at scale — after all physician, infrastructure, and marketing costs.</p>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 19: PRE-FILLED PENS ── -->
+  <div class="slide" data-index="18">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Product Roadmap</div>
+      <h2>Pre-Filled Pens — Premium Play</h2>
+    </div>
+    <div class="two-col">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card accent-border">
+          <h3>Why Pens Matter</h3>
+          <ul class="bullet-list" style="font-size:13px; margin-top:8px;">
+            <li>Current standard: vials + syringes (patient draws own dose)</li>
+            <li>Pen experience: click, inject, done (like Ozempic)</li>
+            <li>Massive differentiation in compounded market</li>
+            <li>Justifies <strong>$50–100/mo premium pricing</strong></li>
+            <li>Better adherence = lower churn = <strong>higher LTV</strong></li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--black); color:#fff;">
+          <div class="card-label" style="color:rgba(255,255,255,0.5);">Timeline</div>
+          <div style="font-size:22px; font-weight:800; color:var(--accent);">Month 12–18</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.5); margin-top:4px;">Launch with vials → upgrade to pens at volume</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <h3 style="margin-bottom:4px;">Economics</h3>
+        <div class="cost-row"><span class="cost-label">503B partner required</span><span class="cost-val">✓</span></div>
+        <div class="cost-row"><span class="cost-label">Pen device sourcing</span><span class="cost-val">$3–8/pen</span></div>
+        <div class="cost-row"><span class="cost-label">Fill / finish</span><span class="cost-val">$5–15/pen</span></div>
+        <div class="cost-row"><span class="cost-label">Cold chain shipping</span><span class="cost-val">$8–15/shipment</span></div>
+        <div class="cost-row total"><span class="cost-label">Total COGS/supply</span><span class="cost-val">$50–100/mo</span></div>
+        <div style="background:var(--accent-light); border-radius:10px; padding:14px 16px; margin-top:4px;">
+          <p style="font-size:13px; color:var(--accent-dark);">Patient price: <strong>$299–449/mo</strong> · Margin: <strong>55–65%</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 20: HORMONE THERAPY ── -->
+  <div class="slide" data-index="19">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Product Roadmap</div>
+      <h2>Hormone Therapy — Future Phase</h2>
+    </div>
+    <div class="two-col">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card" style="background:var(--black); color:#fff;">
+          <div class="card-label" style="color:rgba(255,255,255,0.5);">Target Timeline</div>
+          <div style="font-size:22px; font-weight:800; color:var(--accent);">Month 18–24</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="color:#C62828; font-weight:700; font-size:13px; letter-spacing:0.05em; text-transform:uppercase;">Why Later</div>
+          <ul class="bullet-list" style="font-size:13px;">
+            <li>Testosterone = <strong>Schedule III controlled substance</strong> (DEA oversight)</li>
+            <li>Requires extensive labs (total T, free T, estradiol, PSA, CBC, lipid panel, liver function)</li>
+            <li>More frequent monitoring and dose adjustments</li>
+            <li>Higher liability: cardiovascular, fertility, abuse risks</li>
+            <li>DEA telehealth flexibilities may expire after Dec 2026</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card accent-border">
+        <h3>Add After:</h3>
+        <ul class="bullet-list" style="font-size:14px; margin-top:12px; gap:14px;">
+          <li><strong>500+ patients</strong> on GLP-1s/peptides</li>
+          <li><strong>Proven clinical operation</strong> with established protocols</li>
+          <li><strong>Legal infrastructure</strong> for Schedule III built out</li>
+        </ul>
+        <div style="margin-top:16px; background:var(--accent-light); border-radius:8px; padding:12px;">
+          <p style="font-size:13px; color:var(--accent-dark);">Future market: TRT, estrogen — <strong>$149–299/mo</strong> per patient</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 21: ALEX ADVANTAGE ── -->
+  <div class="slide" data-index="20">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Partnership</div>
+      <h2>The Alex Spinoza Advantage</h2>
+    </div>
+    <div style="border-radius:14px; overflow:hidden; border:1px solid var(--gray-mid);">
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr; background:var(--black); color:#fff;">
+        <div style="padding:12px 16px; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Item</div>
+        <div style="padding:12px 16px; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.5);">Without Alex</div>
+        <div style="padding:12px 16px; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent);">With Alex ✓</div>
+      </div>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr; border-bottom:1px solid var(--gray-mid);">
+        <div style="padding:12px 16px; font-size:13px; color:var(--text-light);">Legal / entities</div>
+        <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--text);">$15–25K</div>
+        <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--accent);">$10–15K</div>
+      </div>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr; border-bottom:1px solid var(--gray-mid); background:var(--gray);">
+        <div style="padding:12px 16px; font-size:13px; color:var(--text-light);">Medical director</div>
+        <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--text);">$5–10K/mo</div>
+        <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--accent);">$0–5K/mo</div>
+      </div>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr; border-bottom:1px solid var(--gray-mid);">
+        <div style="padding:12px 16px; font-size:13px; color:var(--text-light);">Pharmacy setup</div>
+        <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--text);">$1–3K</div>
+        <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--accent);">~$0 (owns 2 pharmacies)</div>
+      </div>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr; border-bottom:1px solid var(--gray-mid); background:var(--gray);">
+        <div style="padding:12px 16px; font-size:13px; color:var(--text-light);">Clinical protocols</div>
+        <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--text);">$2–4K</div>
+        <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--accent);">~$0 (already exist)</div>
+      </div>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr; border-bottom:1px solid var(--gray-mid);">
+        <div style="padding:12px 16px; font-size:13px; color:var(--text-light);">Time to first patient</div>
+        <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--text);">12 weeks</div>
+        <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--accent);">6–8 weeks</div>
+      </div>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr; border-bottom:1px solid var(--gray-mid); background:var(--gray);">
+        <div style="padding:12px 16px; font-size:13px; color:var(--text-light);">First 100 patients</div>
+        <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--text);">4–6 mo marketing</div>
+        <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--accent);">Immediate referrals</div>
+      </div>
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr; background:var(--black);">
+        <div style="padding:14px 16px; font-size:13px; font-weight:700; color:#fff;">Total Startup</div>
+        <div style="padding:14px 16px; font-size:16px; font-weight:900; color:rgba(255,255,255,0.5);">$32–66K</div>
+        <div style="padding:14px 16px; font-size:16px; font-weight:900; color:var(--accent);">$15–25K</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 22: TOTAL INVESTMENT ── -->
+  <div class="slide" data-index="21">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Investment</div>
+      <h2>Total Startup Investment</h2>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; max-width:680px; margin-bottom:16px;">
+      <div class="phase-row">
+        <div><div class="phase-row-name">Phase 0 — Legal Foundation</div><div class="phase-row-timing">Weeks 1–6</div></div>
+        <div class="phase-row-cost">$15–25K</div>
+      </div>
+      <div class="phase-row">
+        <div><div class="phase-row-name">Phase 1 — Platform Build</div><div class="phase-row-timing">Weeks 3–10</div></div>
+        <div class="phase-row-cost">$5–15K</div>
+      </div>
+      <div class="phase-row">
+        <div><div class="phase-row-name">Phase 2 — Clinical Setup</div><div class="phase-row-timing">Weeks 4–8</div></div>
+        <div class="phase-row-cost">$3–8K</div>
+      </div>
+      <div class="phase-row">
+        <div><div class="phase-row-name">Phase 3 — Pharmacy Partnerships</div><div class="phase-row-timing">Weeks 4–8</div></div>
+        <div class="phase-row-cost">$1–3K</div>
+      </div>
+      <div class="phase-row">
+        <div><div class="phase-row-name">Phase 4 — Licensing</div><div class="phase-row-timing">Weeks 4–12</div></div>
+        <div class="phase-row-cost">$8–15K</div>
+      </div>
+    </div>
+    <div class="card-grid cols-4">
+      <div class="card" style="background:var(--black); color:#fff; text-align:center;">
+        <div class="card-label" style="color:rgba(255,255,255,0.4);">Total Pre-Revenue</div>
+        <div style="font-size:24px; font-weight:900; color:var(--accent);">$32–66K</div>
+      </div>
+      <div class="card" style="background:var(--black); color:#fff; text-align:center;">
+        <div class="card-label" style="color:rgba(255,255,255,0.4);">First Patient</div>
+        <div style="font-size:24px; font-weight:900; color:var(--accent);">10–12 wks</div>
+        <div style="font-size:11px; color:rgba(255,255,255,0.4);">6–8 with Alex</div>
+      </div>
+      <div class="card" style="background:var(--black); color:#fff; text-align:center;">
+        <div class="card-label" style="color:rgba(255,255,255,0.4);">Monthly Burn</div>
+        <div style="font-size:24px; font-weight:900; color:var(--accent);">$9–18K/mo</div>
+      </div>
+      <div class="card" style="background:var(--black); color:#fff; text-align:center;">
+        <div class="card-label" style="color:rgba(255,255,255,0.4);">Breakeven</div>
+        <div style="font-size:24px; font-weight:900; color:var(--accent);">Month 4–6</div>
+        <div style="font-size:11px; color:rgba(255,255,255,0.4);">~100 patients</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 23: KEY MILESTONES ── -->
+  <div class="slide" data-index="22">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Timeline</div>
+      <h2>Key Milestones</h2>
+    </div>
+    <div class="timeline" style="max-width:680px;">
+      <div class="timeline-item">
+        <div class="timeline-dot" style="font-size:9px;">W6</div>
+        <div class="timeline-content">
+          <h4>Week 6 — Legal Complete</h4>
+          <p>Entities formed, MSA executed, all agreements in place</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="font-size:9px;">W10</div>
+        <div class="timeline-content">
+          <h4>Week 10 — Platform MVP Live</h4>
+          <p>Patient portal, intake, billing, physician dashboard operational</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="font-size:9px;">W12</div>
+        <div class="timeline-content">
+          <h4>Week 12 — First Patient</h4>
+          <p>First subscription, first prescription, first shipment</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="font-size:9px;">M5</div>
+        <div class="timeline-content">
+          <h4>Month 4–6 — Breakeven</h4>
+          <p><strong>100 patients</strong> · $22K/mo net · self-sustaining</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="font-size:9px;">M10</div>
+        <div class="timeline-content">
+          <h4>Month 8–12 — Growth</h4>
+          <p><strong>500 patients</strong> · $112K/mo revenue · 50-state coverage</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="font-size:9px;">M15</div>
+        <div class="timeline-content">
+          <h4>Month 12–18 — Premium Launch</h4>
+          <p>Pre-filled pens launch · <strong>1,000 patients</strong> · $224K/mo revenue</p>
+        </div>
+      </div>
+      <div class="timeline-item" style="padding-bottom:0;">
+        <div class="timeline-dot" style="background:var(--gray-dark); font-size:9px;">M24</div>
+        <div class="timeline-content">
+          <h4>Month 18–24 — Hormone Therapy</h4>
+          <p>TRT + estrogen added to product suite</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 24: FUNDING ── -->
+  <div class="slide" data-index="23">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Capital</div>
+      <h2>Funding Options</h2>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; max-width:720px; margin-bottom:16px;">
+      <div class="card accent-border" style="border-left-width:4px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+          <div>
+            <h3>1. Alex Partnership (Preferred)</h3>
+            <p style="font-size:13px; margin-top:4px;">He raised the equity conversation himself. Reduces total to $15–25K + brings clinical infrastructure, pharmacy, and 1,000+ patient referral base.</p>
+          </div>
+          <span class="badge badge-build">Best Path</span>
+        </div>
+      </div>
+      <div class="card accent-border">
+        <h3>2. Consulting Revenue</h3>
+        <p style="font-size:13px; margin-top:4px;">$6K/mo AI consulting retainer → self-funded launch in 3–6 months. Zero dilution.</p>
+      </div>
+      <div class="card" style="opacity:0.6;">
+        <h3>3. Angel Round</h3>
+        <p style="font-size:13px; margin-top:4px;">Premature without traction. Don't raise until 100+ patients proven.</p>
+      </div>
+      <div class="card" style="opacity:0.6;">
+        <h3>4. Bootstrap from Savings</h3>
+        <p style="font-size:13px; margin-top:4px;">Tight given current financial position. Possible but not preferred path.</p>
+      </div>
+    </div>
+    <div style="background:var(--black); border-radius:12px; padding:16px 20px; color:#fff; display:flex; align-items:center; gap:16px;">
+      <div style="font-size:22px;">🎯</div>
+      <p style="font-size:14px; color:rgba(255,255,255,0.85); line-height:1.5;"><strong style="color:var(--accent);">Best path:</strong> Alex partnership + consulting revenue = self-funded launch in <strong>$15–25K range</strong></p>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 25: CRITICAL LEGAL LINE ── -->
+  <div class="slide" data-index="24">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Compliance · Non-Negotiable</div>
+      <h2>Critical Legal Line</h2>
+    </div>
+    <p style="font-size:15px; color:var(--text-light); margin-bottom:20px; max-width:600px;">The MSO model only works if this separation is airtight. These are the lines the MSO can <strong>never</strong> cross:</p>
+    <div style="display:flex; flex-direction:column; gap:10px; max-width:680px; margin-bottom:20px;">
+      <div class="never-item">
+        <div class="never-icon">🚫</div>
+        <div class="never-text">Employ physicians directly</div>
+      </div>
+      <div class="never-item">
+        <div class="never-icon">🚫</div>
+        <div class="never-text">Make clinical decisions or influence prescribing</div>
+      </div>
+      <div class="never-item">
+        <div class="never-icon">🚫</div>
+        <div class="never-text">Set productivity quotas that compromise care</div>
+      </div>
+      <div class="never-item">
+        <div class="never-icon">🚫</div>
+        <div class="never-text">Structure management fees as referral kickbacks (Anti-Kickback Statute)</div>
+      </div>
+    </div>
+    <div style="background:var(--black); border-radius:12px; padding:18px 22px; color:#fff; max-width:680px;">
+      <p style="font-size:14px; color:rgba(255,255,255,0.85); line-height:1.6;">The MSA must be drafted by a <strong style="color:var(--accent);">healthcare-specialized attorney</strong>. This is a <strong style="color:var(--accent);">$5–10K investment</strong> that protects a multi-million dollar business. <strong>Do not DIY.</strong></p>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 26: CLOSING ── -->
+  <div class="slide slide-closing" data-index="25">
+    <div style="max-width:640px;">
+      <div class="closing-quote">"The technology is ready. The market is massive. The structure is proven."</div>
+      <div class="closing-quote" style="margin-top:12px;">"Mochi, Hims, Ro — they all started here."</div>
+      <div class="closing-bold" style="margin-top:16px; font-size:clamp(20px,3vw,30px); color:var(--accent);">
+        "The question isn't whether this works.<br>It's whether you move first."
+      </div>
+      <div class="closing-divider"></div>
+      <div class="closing-brand">Centurion Health</div>
+      <div class="closing-sub">GLP-1s · Peptides · Hormones</div>
+      <div style="display:flex; gap:16px; justify-content:center; margin-top:32px; flex-wrap:wrap;">
+        <span style="background:rgba(0,188,212,0.15); border-radius:20px; padding:6px 18px; font-size:13px; color:var(--accent);">centurionmetrics.com</span>
+        <span style="background:rgba(255,255,255,0.08); border-radius:20px; padding:6px 18px; font-size:13px; color:rgba(255,255,255,0.5);">Confidential — March 2026</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- ── NAVIGATION BAR ── -->
+<nav id="nav">
+  <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Prev</button>
+  <div id="dots"></div>
+  <div style="display:flex; align-items:center; gap:12px;">
+    <div id="slide-counter">1 / 26</div>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+  </div>
+</nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.getElementById('dots');
+  const counter = document.getElementById('slide-counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const total = slides.length;
+  let current = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dots.appendChild(d);
+  });
+
+  function goTo(n) {
+    if (n < 0 || n >= total) return;
+    slides[current].classList.remove('active');
+    slides[current].classList.add('exit-left');
+    setTimeout(() => slides[current === n ? current : current].classList.remove('exit-left'), 350);
+
+    const prev = current;
+    current = n;
+
+    slides[prev].classList.remove('active');
+    requestAnimationFrame(() => {
+      slides[prev].classList.remove('exit-left');
+      slides[current].classList.add('active');
+    });
+
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    counter.textContent = `${current + 1} / ${total}`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); changeSlide(-1); }
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End') goTo(total - 1);
+  });
+
+  // Touch / swipe
+  let touchStartX = 0, touchStartY = 0;
+  document.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+      changeSlide(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+</script>
+
+</body>
+</html>
